@@ -1,0 +1,45 @@
+{
+  "schema": "orcid-works-v3-bundle/1.0",
+  "orcid": "0009-0001-5361-6795",
+  "orcid_uri": "https://orcid.org/0009-0001-5361-6795",
+  "generated_at_utc": "2026-12-07T16:26:00+00:00",
+  "remote_push_executed": false,
+  "honesty_note": "Export ORCID Work v3.0 généré localement. Aucun dépôt distant exécuté sans jeton OAuth2.",
+  "works": [
+    {
+      "title": {
+        "title": {
+          "value": "Supela CTO Kernel v1.13.0 (CTO-01..CTO-16)"
+        },
+        "subtitle": {
+          "value": "Noyau de gouvernance fail-closed, moteur formel EaaS, STARK/FRI F_{p^2} et client RFC 3161"
+        }
+      },
+      "type": "software",
+      "publication-date": {
+        "year": {
+          "value": "2026"
+        },
+        "month": {
+          "value": "12"
+        },
+        "day": {
+          "value": "07"
+        }
+      },
+      "short-description": "Suite locale CTO-01..CTO-16 avec moteur EaaS (4 relations, clauses ET/OU, Tarjan SCC, ancrages verifies noyau, double Reset) et limites honnetes explicites.",
+      "external-ids": {
+        "external-id": [
+          {
+            "external-id-type": "other-id",
+            "external-id-value": "SUPELA-CTO-KERNEL-v1.13.0",
+            "external-id-relationship": "self"
+          }
+        ]
+      },
+      "url": {
+        "value": "https://github.com/gadboisjean1000-arch/supela-cto-kernel"
+      }
+    }
+  ]
+}

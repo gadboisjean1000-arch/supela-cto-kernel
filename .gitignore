@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.key
+*.pem
+*.zip
+.venv/
+venv/
+tmp_*/

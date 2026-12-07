@@ -1,0 +1,58 @@
+{
+  "title": "Supela CTO Kernel (v1.13.0): Executable Governance Kernel (CTO-01..CTO-16) & Formal EaaS Engine",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "version": "1.13.0",
+  "publication_date": "2026-12-07",
+  "creators": [
+    {
+      "name": "Gadbois, Jean-François",
+      "affiliation": "Supela K Omega",
+      "orcid": "0009-0001-5361-6795"
+    }
+  ],
+  "description": "<p>Supela CTO Kernel (<code>v1.13.0</code>) is an executable fail-closed governance and epistemic verification kernel spanning <strong>CTO-01 through CTO-16</strong> (183/183 local verification checks). It combines cryptographic authority/permission separation, strict epistemic boundaries, relational emergence criteria, adversarial inter-AI evidence buses, material execution-chain guards, SGF-01 PKI/Merkle WORM sealing, F_{p^2} STARK/FRI proofs, RFC 3161 TSA client checks, and the formal <strong>EaaS</strong> engine (4 relations, weighted AND/OR clauses, Tarjan SCC anti-self-validation, kernel-verified external anchors, epistemic vs structural Reset, fundamental rights supremacy, and SHA-256 4D audit history).</p><p><strong>Honest scope &amp; unproven_assumptions:</strong> Local tests establish deterministic behavior of the local code under declared graphs and local loopback/DPAPI environments; external CMS PKIX chain verification and undeclared external common-cause absence remain outside local proof scope.</p>",
+  "keywords": [
+    "Supela",
+    "EaaS",
+    "Tarjan SCC",
+    "Fail-Closed",
+    "Governance Kernel",
+    "STARK",
+    "RFC 3161",
+    "Epistemic Integrity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/supela-cto-kernel",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/Supela-K3-Omega",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/omega-zero-4d",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/supela-aims-audit",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/gadboisjean1000-arch/supela-epistemic-graph",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}

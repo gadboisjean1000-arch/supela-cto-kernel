@@ -1,0 +1,24 @@
+{
+  "manifest_id": "SUPELA-CTO-KERNEL-v1.2.0",
+  "version": "1.2.0",
+  "files": {
+    "README.md": "9a32a8b3b8150423d35eae6ab387e2a0a265be645ab5eac7b49b0f96770deedd",
+    "run_cto_audit.py": "b7fa383c31767ab0a0e9b0c0c74bc10150c131a016195ffc62094749817e2ff2",
+    "seal_manifest.py": "d99304b72ee85b8b9dc67b9d1ebe6e7ea9f54a2039c4c62ec67ff0d51d957661",
+    "SPEC_CTO_05_EMERGENCE_RELATIONNELLE.md": "068108620b4156666f7e85647e5da54d195f25795ee38eabaddfcbd6f185609b",
+    "supela_kernel/__init__.py": "dcaea71998f359ca6148511b25a6ef678fe4051d777ef92de70fbb5a7dca78b0",
+    "supela_kernel/epistemic_bridge.py": "d16f9360acf9b26162e6eadb72dba0240f7a1772141915dcdb78f25a419efecd",
+    "supela_kernel/kernel_v1_naive.py": "291f5c96d712b5c89b115eb3aaf0691552d1e760c3d736d8795f0718e3d31359",
+    "supela_kernel/kernel_v2_hardened.py": "a079e4d9f223147b590b9454415a602929e5d90f345f375202d298c8c57e93ee",
+    "supela_kernel/models.py": "c1c5420a1571e89532da312a718228998ffc51447c4e0bffeb8e1eab59abdd62",
+    "supela_kernel/persistence.py": "8a4be2b88fc567d006ee5b58c4af43ba57f142475971a6e2c1b59db100797879",
+    "supela_kernel/relational_emergence.py": "96e9907e0f71898f50d2ab090a140679e2460e9aa076360706b52e155ca278c7",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_cto_01_baseline.py": "3be08ddda8c30971507291bed7176b9c3b515227b26cb0bcfa81749ea8e0532f",
+    "tests/test_cto_02_ghost_authorization.py": "510dee4f9a6a80930bd1da0f8a94808b17785594654aabaa83f2cdebc1083bc7",
+    "tests/test_cto_03_production_hardening.py": "ef3aeb00bb19fb328377c474c7ecc78ad5ffbd64a6061fe2ad27a3e62546d3b0",
+    "tests/test_cto_04_epistemic_boundary.py": "5832abc843ba3244d4e7a8bf7d21da55791fdbcfc0106b03d1e6dfe207ded123",
+    "tests/test_cto_05_relational_emergence.py": "e022f9c9b46d61fb85f4b62aa30ece7ff3811f31bb16554ac7e28a038faa24fa"
+  },
+  "bundle_sha256": "62f3db475ade1052cc1432546f164dca972ad46a1dbb6340e86d73adf96ac1b3"
+}

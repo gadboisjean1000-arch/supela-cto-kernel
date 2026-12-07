@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supela-proof-envelope/v1",
+  "title": "Supela Proof & Non-Math Observables Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_utc",
+    "kernel_version",
+    "overall_status",
+    "manifests",
+    "raw_command_evidence",
+    "mathematical_information_observables",
+    "supela_non_math_observables",
+    "schema_sha256",
+    "envelope_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "supela-proof-envelope/v1"
+    },
+    "generated_utc": {
+      "type": "string",
+      "minLength": 10
+    },
+    "kernel_version": {
+      "type": "string",
+      "minLength": 5
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL"]
+    },
+    "manifests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kernel_manifest_id",
+        "kernel_bundle_sha256",
+        "kernel_verified_files",
+        "boot_manifest_id",
+        "boot_bundle_sha256",
+        "boot_verified_files"
+      ],
+      "properties": {
+        "kernel_manifest_id": { "type": "string", "minLength": 1 },
+        "kernel_bundle_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "kernel_verified_files": { "type": "integer", "minimum": 1 },
+        "boot_manifest_id": { "type": "string", "minLength": 1 },
+        "boot_bundle_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "boot_verified_files": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "raw_command_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "command",
+          "cwd",
+          "exit_code",
+          "stdout_sha256",
+          "stderr_sha256",
+          "stdout_lines",
+          "ts"
+        ],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "command": { "type": "string", "minLength": 1 },
+          "cwd": { "type": "string", "minLength": 1 },
+          "exit_code": { "type": "integer" },
+          "stdout_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "stderr_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "stdout_lines": { "type": "integer", "minimum": 0 },
+          "ts": { "type": "number" }
+        }
+      }
+    },
+    "mathematical_information_observables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xor_pure_synergy",
+        "redundant_copy_alert",
+        "bayesian_reopening",
+        "bits_establish_truth"
+      ],
+      "properties": {
+        "xor_pure_synergy": {
+          "type": "object",
+          "required": ["i_a_y", "i_b_y", "i_ab_y", "relational_surplus_bits", "net_synergy_bits", "establishes_truth"],
+          "properties": {
+            "i_a_y": { "type": "number" },
+            "i_b_y": { "type": "number" },
+            "i_ab_y": { "type": "number" },
+            "relational_surplus_bits": { "type": "number" },
+            "net_synergy_bits": { "type": "number" },
+            "establishes_truth": { "type": "boolean", "const": false }
+          }
+        },
+        "redundant_copy_alert": {
+          "type": "object",
+          "required": ["i_b_given_a", "i_a_b", "b_zero_marginal_gain", "net_synergy_bits", "p3_signal_expected"],
+          "properties": {
+            "i_b_given_a": { "type": "number" },
+            "i_a_b": { "type": "number" },
+            "b_zero_marginal_gain": { "type": "boolean" },
+            "net_synergy_bits": { "type": "number" },
+            "p3_signal_expected": { "type": "string", "const": "ZERO_MARGINAL_INFORMATION_GAIN" }
+          }
+        },
+        "bayesian_reopening": {
+          "type": "object",
+          "required": ["prior_entropy_bits", "posterior_entropy_bits", "entropy_reduction_bits", "kl_information_gain_bits", "jsd_bits", "establishes_truth"],
+          "properties": {
+            "prior_entropy_bits": { "type": "number" },
+            "posterior_entropy_bits": { "type": "number" },
+            "entropy_reduction_bits": { "type": "number" },
+            "kl_information_gain_bits": { "type": "number" },
+            "jsd_bits": { "type": "number" },
+            "establishes_truth": { "type": "boolean", "const": false }
+          }
+        },
+        "bits_establish_truth": {
+          "type": "boolean",
+          "const": false
+        }
+      }
+    },
+    "supela_non_math_observables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "epistemic_separation",
+        "blind_spots_and_silences",
+        "relational_emergence_without_diminution",
+        "ai_governance_and_collusion_boundary",
+        "capability_vs_permission_and_session0",
+        "openness_and_reopening",
+        "unsaid_dimensions_surfaced"
+      ],
+      "properties": {
+        "epistemic_separation": {
+          "type": "object",
+          "required": ["source_ne_truth_ne_proof_ne_authority", "bits_never_establish_truth", "history_preserved_not_commanding"],
+          "properties": {
+            "source_ne_truth_ne_proof_ne_authority": { "type": "boolean", "const": true },
+            "bits_never_establish_truth": { "type": "boolean", "const": true },
+            "history_preserved_not_commanding": { "type": "boolean", "const": true }
+          }
+        },
+        "blind_spots_and_silences": {
+          "type": "object",
+          "required": ["sensors_registered", "unavailable_sensors", "silence_events", "blind_spot_signals", "sensor_map_not_claimed_complete"],
+          "properties": {
+            "sensors_registered": { "type": "integer", "minimum": 0 },
+            "unavailable_sensors": { "type": "integer", "minimum": 0 },
+            "silence_events": { "type": "integer", "minimum": 0 },
+            "blind_spot_signals": { "type": "integer", "minimum": 0 },
+            "sensor_map_not_claimed_complete": { "type": "boolean" }
+          }
+        },
+        "relational_emergence_without_diminution": {
+          "type": "object",
+          "required": ["relation_id", "emergence_established", "emergent_witnesses", "conditions_sha256", "no_diminution_of_parts"],
+          "properties": {
+            "relation_id": { "type": "string" },
+            "emergence_established": { "type": "boolean" },
+            "emergent_witnesses": { "type": "array", "items": { "type": "string" } },
+            "conditions_sha256": { "type": "string" },
+            "no_diminution_of_parts": { "type": "boolean", "const": true }
+          }
+        },
+        "ai_governance_and_collusion_boundary": {
+          "type": "object",
+          "required": ["ai_excluded_from_proof_authority_lift_and_arbitration", "independence_attested_for_ai_pairs", "collusion_signals_forwarded"],
+          "properties": {
+            "ai_excluded_from_proof_authority_lift_and_arbitration": { "type": "boolean", "const": true },
+            "independence_attested_for_ai_pairs": { "type": "boolean", "const": false },
+            "collusion_signals_forwarded": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "capability_vs_permission_and_session0": {
+          "type": "object",
+          "required": ["capability_not_permission_enforced", "manifest_ok", "boot_manifest_ok", "dpapi_strict", "trace_valid", "gate_verdict", "boot_status"],
+          "properties": {
+            "capability_not_permission_enforced": { "type": "boolean", "const": true },
+            "manifest_ok": { "type": "boolean" },
+            "boot_manifest_ok": { "type": "boolean" },
+            "dpapi_strict": { "type": "boolean" },
+            "trace_valid": { "type": "boolean" },
+            "gate_verdict": { "type": "string" },
+            "boot_status": { "type": "string" }
+          }
+        },
+        "openness_and_reopening": {
+          "type": "object",
+          "required": ["pi0_preserves_history_and_openness", "reopening_policy", "cycle_logical_time"],
+          "properties": {
+            "pi0_preserves_history_and_openness": { "type": "boolean", "const": true },
+            "reopening_policy": { "type": "string" },
+            "cycle_logical_time": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "unsaid_dimensions_surfaced": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["dimension", "standard_math_blind_spot", "supela_observable"],
+            "properties": {
+              "dimension": { "type": "string", "minLength": 1 },
+              "standard_math_blind_spot": { "type": "string", "minLength": 1 },
+              "supela_observable": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "unproven_assumptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "schema_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "envelope_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

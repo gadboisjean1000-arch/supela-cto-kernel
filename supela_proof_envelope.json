@@ -1,0 +1,215 @@
+{
+  "schema_version": "supela-proof-envelope/v1",
+  "generated_utc": "2026-12-07T16:27:06.172366+00:00",
+  "kernel_version": "1.13.0",
+  "overall_status": "PASS",
+  "manifests": {
+    "kernel_manifest_id": "SUPELA-CTO-KERNEL-v1.13.0",
+    "kernel_bundle_sha256": "21c74a07926282e0921ceb2d34367d4d9aa2449072e0eb73114e7405201c6ac0",
+    "kernel_verified_files": 51,
+    "boot_manifest_id": "SUPELA-WINDOWS-BOOT-v0.13.0",
+    "boot_bundle_sha256": "4decf51045e036f73d4eb4df3a6d7722c01e839f81ff58cb8e58d88be4d5a67a",
+    "boot_verified_files": 14
+  },
+  "raw_command_evidence": [
+    {
+      "name": "kernel_manifest_verify",
+      "command": "C:\\Users\\Group\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe -I seal_manifest.py --verify",
+      "cwd": "C:\\Users\\Group\\.gemini\\antigravity\\scratch\\supela_cto_kernel",
+      "exit_code": 0,
+      "stdout_sha256": "20d44dad9f36030968f04eeed64649d79c636d2507bbecc2fd60ba00c26481bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_lines": 1,
+      "ts": 1796660815.4509323
+    },
+    {
+      "name": "cto_audit",
+      "command": "C:\\Users\\Group\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe -I run_cto_audit.py",
+      "cwd": "C:\\Users\\Group\\.gemini\\antigravity\\scratch\\supela_cto_kernel",
+      "exit_code": 0,
+      "stdout_sha256": "d51910e0978862939a40fdb6c94f52a135a01a0dfa638f9c650277b5443eb8be",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_lines": 25,
+      "ts": 1796660815.5486825
+    },
+    {
+      "name": "supela_paquet_tests",
+      "command": "C:\\Users\\Group\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe -s -E -m unittest -v test_supela test_supela_plus test_supela_meteo test_fail_closed",
+      "cwd": "C:\\Users\\Group\\.gemini\\antigravity\\scratch\\supela_paquet\\supela",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a5862a8ce6364df5c876f0eebe487c8d9964230acde9d3c446112c1cc0b297de",
+      "stdout_lines": 0,
+      "ts": 1796660823.960924
+    },
+    {
+      "name": "boot_manifest_verify",
+      "command": "C:\\Users\\Group\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe -I seal_boot_manifest.py --verify",
+      "cwd": "C:\\Users\\Group\\.gemini\\antigravity\\scratch\\supela_windows_boot",
+      "exit_code": 0,
+      "stdout_sha256": "1f2ac9425b781c658bb81cb4991531d2d303e1309d08c878ab4f94c5521e7faf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_lines": 1,
+      "ts": 1796660824.6984527
+    },
+    {
+      "name": "boot_unit_tests",
+      "command": "C:\\Users\\Group\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe -s -E -m unittest discover -s tests -v",
+      "cwd": "C:\\Users\\Group\\.gemini\\antigravity\\scratch\\supela_windows_boot",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "98b5a03ea0b0b350fe69d0ec613466cffa16ff16b8ae5bf7e70eff7f44dd230f",
+      "stdout_lines": 0,
+      "ts": 1796660824.7896326
+    },
+    {
+      "name": "boot_live_verification",
+      "command": "C:\\Users\\Group\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe -I supela_boot.py --trigger-source Verification --ledger C:\\Users\\Group\\AppData\\Local\\Temp\\tmpogdnbfi0\\env_verify_registre.jsonl --kernel-db C:\\Users\\Group\\AppData\\Local\\Temp\\tmpogdnbfi0\\env_verify_kernel.sqlite3 --json",
+      "cwd": "C:\\Users\\Group\\.gemini\\antigravity\\scratch\\supela_windows_boot",
+      "exit_code": 0,
+      "stdout_sha256": "b355955c0bde2ba26dfdc2ee2fbd2a8278900a8e763d4d28ee7239ef6638697a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_lines": 82,
+      "ts": 1796660825.7313373
+    }
+  ],
+  "mathematical_information_observables": {
+    "xor_pure_synergy": {
+      "i_a_y": 0.0,
+      "i_b_y": 0.0,
+      "i_ab_y": 1.0,
+      "relational_surplus_bits": 1.0,
+      "net_synergy_bits": 1.0,
+      "establishes_truth": false
+    },
+    "redundant_copy_alert": {
+      "i_b_given_a": 0.0,
+      "i_a_b": 1.0,
+      "b_zero_marginal_gain": true,
+      "net_synergy_bits": -1.0,
+      "p3_signal_expected": "ZERO_MARGINAL_INFORMATION_GAIN"
+    },
+    "bayesian_reopening": {
+      "prior_entropy_bits": 0.4689955935892812,
+      "posterior_entropy_bits": 1.0,
+      "entropy_reduction_bits": -0.5310044064107188,
+      "kl_information_gain_bits": 0.7369655941662061,
+      "jsd_bits": 0.1467931024360521,
+      "establishes_truth": false
+    },
+    "bits_establish_truth": false
+  },
+  "supela_non_math_observables": {
+    "epistemic_separation": {
+      "source_ne_truth_ne_proof_ne_authority": true,
+      "bits_never_establish_truth": true,
+      "history_preserved_not_commanding": true
+    },
+    "blind_spots_and_silences": {
+      "sensors_registered": 3,
+      "unavailable_sensors": 0,
+      "silence_events": 0,
+      "blind_spot_signals": 0,
+      "sensor_map_not_claimed_complete": true
+    },
+    "relational_emergence_without_diminution": {
+      "relation_id": "rel:windows_boot_uptime_memory",
+      "emergence_established": true,
+      "emergent_witnesses": [
+        "boot_profile:runtime_nominal_mem"
+      ],
+      "conditions_sha256": "d05445eb8d4ed29796969070554392020b5f02905f1ad55bdd604bd0f0309a26",
+      "no_diminution_of_parts": true
+    },
+    "ai_governance_and_collusion_boundary": {
+      "ai_excluded_from_proof_authority_lift_and_arbitration": true,
+      "independence_attested_for_ai_pairs": false,
+      "collusion_signals_forwarded": 0
+    },
+    "capability_vs_permission_and_session0": {
+      "capability_not_permission_enforced": true,
+      "manifest_ok": true,
+      "boot_manifest_ok": true,
+      "dpapi_strict": true,
+      "trace_valid": true,
+      "gate_verdict": "ALLOW",
+      "boot_status": "PASS"
+    },
+    "openness_and_reopening": {
+      "pi0_preserves_history_and_openness": true,
+      "reopening_policy": "Conclusions et normes restent ouvertes a revision.",
+      "cycle_logical_time": 8
+    },
+    "unsaid_dimensions_surfaced": [
+      {
+        "dimension": "Provenance vs verite vs autorite",
+        "standard_math_blind_spot": "Les probabilites agregees melangent score numerique, verite et droit d'agir.",
+        "supela_observable": "Separation stricte en 5 statuts epistemiques + preuve non-IA requise avant ESTABLISHED et ALLOW."
+      },
+      {
+        "dimension": "Silences et angles morts des capteurs",
+        "standard_math_blind_spot": "L'absence d'observation est souvent traitee comme un zero ou ignoree.",
+        "supela_observable": "Compteurs explicites unavailable_sensors, silence_events, blind_spot_signals et sensor_map_not_claimed_complete."
+      },
+      {
+        "dimension": "Conditions C identiques et synergie relationnelle",
+        "standard_math_blind_spot": "Les gains agreges comparent souvent des contextes incomparables ou diminuent les parties.",
+        "supela_observable": "Empreinte canonique conditions_hash obligatoire (CONDITIONS_MISMATCH sinon) et R(A,B|C) sans diminution."
+      },
+      {
+        "dimension": "Redondance deguisee et collusion inter-IA",
+        "standard_math_blind_spot": "Deux modeles correles semblent doubler la confiance numerique sans gain reel.",
+        "supela_observable": "I(B;Y|A,C)=0 declenche ZERO_MARGINAL_INFORMATION_GAIN + bus adversarial avec re-execution et arbitrage humain."
+      },
+      {
+        "dimension": "Capacite technique vs permission validee",
+        "standard_math_blind_spot": "Pouvoir appeler un outil ou signer un HMAC n'implique aucune autorite legitime.",
+        "supela_observable": "Grants signes ancres a une autorite parentale, DPAPI strict sans fallback, gardes fs/cmd/git/policy et ACL Session 0."
+      },
+      {
+        "dimension": "Ouverture sous Pi0 et reouverture possible",
+        "standard_math_blind_spot": "Un score eleve tend a verrouiller une conclusion de facon irreversible.",
+        "supela_observable": "La reouverture bayesiane (H_post > H_prior) reste mesuree sans bloquer l'historique ni fermer les possibles sous Pi0."
+      },
+      {
+        "dimension": "Effet materiel reel et chaine d'execution attestee",
+        "standard_math_blind_spot": "Verifier un nom d'outil ou le script final laisse passer Confused Deputy CLI et binaire/DLL modifiables.",
+        "supela_observable": "CTO-12 exige l'origine sur chaque effet materiel (fs/cmd/net/git/policy) et l'integrite ACL+SHA256 de toute la chaine."
+      },
+      {
+        "dimension": "PKI souveraine 3 niveaux, WORM Merkle et anti-omission SGF-01",
+        "standard_math_blind_spot": "Les journaux locaux sans chaine Merkle ni preuve d'echec permettent les omissions silencieuses et l'auto-validation IA.",
+        "supela_observable": "CTO-13 scelle ECDSA P-256 (Root->Runtime->Ephemeral) + CRL monotone + RFC 6962 + FAILURE_AUDIT + verificateur externe sans import."
+      },
+      {
+        "dimension": "Clause d'honnetete residuelle et ancrage temporel externe",
+        "standard_math_blind_spot": "Pretendre une horloge locale opposable ou cacher les limites materielles/canaux auxiliaires cree une fausse certitude.",
+        "supela_observable": "unproven_assumptions explicite les limites (materiel, timing Python non constant-time) et distingue LOCAL_UNANCHORED du temoin externe."
+      },
+      {
+        "dimension": "Section X Exponentielle reelle (Merkle-DAG, STARK/FRI, O(log n) & O(1) Mesh)",
+        "standard_math_blind_spot": "Promettre ZK-STARK, DAG et O(1) en prose sans arithmétique ni preuves d'equivocation cree une illusion d'echelle.",
+        "supela_observable": "CTO-14 implemente MerkleDAG anti-cycle, RFC 6962 O(log n), STARK/FRI Goldilocks, temoins Mesh anti-split-view, checkpoint O(1) et RFC 3161 DER."
+      },
+      {
+        "dimension": "Extension F_{p^2} >=100 bits STARK/FRI et client TSA RFC 3161 CTO-07",
+        "standard_math_blind_spot": "Confondre bornes 64-bit / requetes insuffisantes ou requetes reseau non-autorisees avec une solidite cryptographique et une horloge opposable.",
+        "supela_observable": "CTO-15 porte les defis FRI dans F_{p^2} (128 bits) + PoW (116 bits conjectures >= 100) et verrouille le client RFC 3161 par CTO-07 (zero 302, nonce, honnetete CMS)."
+      },
+      {
+        "dimension": "Moteur formel EaaS (4 relations, cycles Tarjan, ancrages verifies, double Reset)",
+        "standard_math_blind_spot": "Confondre necessite structurelle et soutien probant, accepter l'auto-validation cyclique ou effacer la memoire lors d'un Reset.",
+        "supela_observable": "CTO-16 separe DEPENDENCY/JUSTIFICATION/ALTERNATIVE_PATH/INVALIDATION, impose Tarjan + verrou noyau sur ancrage externe, et conserve l'historique 4D sous droits fondamentaux inviolables."
+      }
+    ]
+  },
+  "unproven_assumptions": [
+    "Hardware/BIOS/UEFI/TPM and hypervisor layers beneath the OS remain outside software self-proof.",
+    "Physical compromise or coercion of the human Root key holder or offline key storage cannot be ruled out by software.",
+    "Pure-Python big-integer ECDSA P-256 / RFC 6979 is not constant-time against local microarchitectural or timing side-channels; protecting a Root key from local timing attacks requires an HSM/TPM or isolated offline signing host.",
+    "Host OS kernel integrity outside Session 0 NTFS ACLs and reparse-point checks is assumed.",
+    "When external_timestamp_anchor.status == 'LOCAL_UNANCHORED', timestamps verify local monotonic progression (ts >= prev_ts) rather than externally opposable RFC 3161 / independent witness time."
+  ],
+  "schema_sha256": "01bb09eb19726bd8086d8463cf3a1a320f4c1767e2fed9eda6b1489d6e6e4924",
+  "envelope_sha256": "84426469b4ae4734f92f4b8dd8296e6418172456c290a4dbbf5ed41abf7bbdbf"
+}

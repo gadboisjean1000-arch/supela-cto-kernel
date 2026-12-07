@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Supela CTO Kernel (v1.13.0): Executable Governance Kernel (CTO-01..CTO-16) & Formal EaaS Engine"
+version: "1.13.0"
+date-released: "2026-12-07"
+license: "Apache-2.0"
+type: software
+repository-code: "https://github.com/gadboisjean1000-arch/supela-cto-kernel"
+authors:
+  - family-names: "Gadbois"
+    given-names: "Jean-François"
+    affiliation: "Supela K Omega"
+    orcid: "https://orcid.org/0009-0001-5361-6795"
+keywords:
+  - Supela
+  - EaaS
+  - Tarjan SCC
+  - Fail-Closed
+  - Governance Kernel
+  - STARK
+  - RFC 3161
+  - Epistemic Integrity

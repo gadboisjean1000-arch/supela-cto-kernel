@@ -1,0 +1,20 @@
+{
+  "manifest_id": "SUPELA-CTO-KERNEL-v1.0.0",
+  "version": "1.0.0",
+  "files": {
+    "README.md": "b8c686a4f9a606e56b3c73105385137b7a18a483f5ca681e393cb5fdd08a21bd",
+    "run_cto_audit.py": "f98829fb572f2b21ed0230ef7c13172e5180da3dcea76692a633adc53ae2b9b4",
+    "seal_manifest.py": "420736f4fd38bd8f609f2bfe25b3691f4a5ea7007620a649af0c79b13d35170c",
+    "supela_kernel/__init__.py": "241247c36e27bc36cb965f384094c1696b3e5fd2f03dff3967dbe27512295127",
+    "supela_kernel/epistemic_bridge.py": "baf469fe7a833d4ea00db10d8f587cd2857dd69687cc65b7a8b856cfe6d6ad4b",
+    "supela_kernel/kernel_v1_naive.py": "291f5c96d712b5c89b115eb3aaf0691552d1e760c3d736d8795f0718e3d31359",
+    "supela_kernel/kernel_v2_hardened.py": "c25f1d76e6a7be570eccf5b7c9e5c205d3df001c0a7113cf1b2a85427b4d338a",
+    "supela_kernel/models.py": "97aa43534542fd7aa971aea368b4a420991c738d16755814dbef6b4b77f61380",
+    "supela_kernel/persistence.py": "8a4be2b88fc567d006ee5b58c4af43ba57f142475971a6e2c1b59db100797879",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_cto_01_baseline.py": "3be08ddda8c30971507291bed7176b9c3b515227b26cb0bcfa81749ea8e0532f",
+    "tests/test_cto_02_ghost_authorization.py": "510dee4f9a6a80930bd1da0f8a94808b17785594654aabaa83f2cdebc1083bc7",
+    "tests/test_cto_03_production_hardening.py": "ef3aeb00bb19fb328377c474c7ecc78ad5ffbd64a6061fe2ad27a3e62546d3b0"
+  },
+  "bundle_sha256": "9081a5986e080705fb2703557509f74a5c67c17176789c9401d96f4211d7bdb4"
+}
