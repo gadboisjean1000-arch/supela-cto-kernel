@@ -1,4 +1,4 @@
-"""Unified verification runner across supela_cto_kernel (v1.13.0), supela_paquet, and supela_windows_boot."""
+"""Unified verification runner across supela_cto_kernel (v1.14.0), supela_paquet, supela_windows_boot, and supela_unicode_guard."""
 
 from __future__ import annotations
 
@@ -29,8 +29,8 @@ def _run_step(label: str, cmd: list[str], cwd: Path) -> subprocess.CompletedProc
 
 
 def main() -> int:
-    _run_step("1. CTO Kernel Manifest Verification (v1.13.0)", [sys.executable, "-I", "seal_manifest.py", "--verify"], CTO_ROOT)
-    _run_step("2. CTO Kernel Audit (CTO-01..CTO-16)", [sys.executable, "-I", "run_cto_audit.py"], CTO_ROOT)
+    _run_step("1. CTO Kernel Manifest Verification (v1.14.0)", [sys.executable, "-I", "seal_manifest.py", "--verify"], CTO_ROOT)
+    _run_step("2. CTO Kernel Audit (CTO-01..CTO-17)", [sys.executable, "-I", "run_cto_audit.py"], CTO_ROOT)
     _run_step(
         "3. Supela Paquet Fail-Closed Tests",
         [sys.executable, "-s", "-E", "-m", "unittest", "-v", "test_supela", "test_supela_plus", "test_supela_meteo", "test_fail_closed"],
@@ -45,7 +45,7 @@ def main() -> int:
             raise RuntimeError(f"{fname} exceeds 100 lines ({lines})")
 
     _run_step(
-        "5. Supela Windows Boot Manifest Verification (v0.13.0)",
+        "5. Supela Windows Boot Manifest Verification (v0.14.0)",
         [sys.executable, "-I", "seal_boot_manifest.py", "--verify"],
         BOOT_DIR,
     )
@@ -57,7 +57,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_path = Path(tmpdir)
         boot_proc = _run_step(
-            "7. Supela Windows Boot + CTO Kernel v1.13.0 Live Verification",
+            "7. Supela Windows Boot + CTO Kernel v1.14.0 Live Verification",
             [
                 sys.executable,
                 "-I",
@@ -76,7 +76,8 @@ def main() -> int:
     gov = boot_json.get("kernel_governance", {})
     if (
         boot_json.get("status") != "PASS"
-        or gov.get("kernel_version") != "1.13.0"
+        or gov.get("kernel_version") != "1.14.0"
+        or not gov.get("unicode_guard_ok")
         or not gov.get("ok")
         or not gov.get("manifest_ok")
         or not gov.get("boot_manifest_ok")
@@ -122,7 +123,52 @@ def main() -> int:
             CTO_ROOT,
         )
 
-    print("\nALL SUPELA STACK CHECKS PASSED (CTO-01..CTO-16 v1.13.0 + supela_paquet + windows_boot)")
+    print("\n=== 12. CTO-17 Unicode Guard Stack & Anti-Trojan-Source Scan ===")
+    from supela_kernel.unicode_guard import Profile, scan_text_lines
+
+    unicode_guard_dir = SCRATCH_ROOT / "supela_unicode_guard"
+    if unicode_guard_dir.is_dir():
+        _run_step(
+            "12a. Supela Unicode Guard Tests",
+            [sys.executable, "-s", "-E", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v"],
+            unicode_guard_dir,
+        )
+        _run_step(
+            "12b. Supela Unicode Guard Kernel Bridge Integration",
+            [sys.executable, "-s", "-E", "-m", "supela_unicode_guard", "verify-kernel-integration"],
+            unicode_guard_dir,
+        )
+        _run_step(
+            "12c. Supela Unicode Guard Surface Manifest Verify",
+            [
+                sys.executable,
+                "-s",
+                "-E",
+                "-m",
+                "supela_unicode_guard",
+                "seal-manifest",
+                "--root",
+                str(unicode_guard_dir),
+                "--output",
+                str(unicode_guard_dir / "MANIFEST_SURFACE_v1.0.sha256.json"),
+                "--verify",
+            ],
+            unicode_guard_dir,
+        )
+
+    scanned_files = 0
+    for root_dir in (CTO_ROOT, PAQUET_DIR, BOOT_DIR / "supela"):
+        for py_file in sorted(root_dir.rglob("*.py")):
+            if "__pycache__" in py_file.parts:
+                continue
+            text = py_file.read_bytes().decode("utf-8", errors="strict")
+            findings = scan_text_lines(text, Profile.FREE_TEXT_SAFE)
+            scanned_files += 1
+            if findings:
+                raise RuntimeError(f"Unicode/Trojan Source finding in {py_file}: {findings}")
+    print(f"ANTI_TROJAN_SOURCE_SCAN_OK: {scanned_files} Python files scanned clean")
+
+    print("\nALL SUPELA STACK CHECKS PASSED (CTO-01..CTO-17 v1.14.0 + supela_paquet + windows_boot + unicode_guard)")
     return 0
 
 

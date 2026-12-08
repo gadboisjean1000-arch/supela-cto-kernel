@@ -1263,7 +1263,7 @@ class SGF01SwarmCoordinator:
 def run_self_demo(output_dir: Path) -> SGF01SwarmResult:
     """Execute a complete local end-to-end SGF-01 4/4 Swarm + PKI + WORM + Gold Seal cycle."""
     cto_root = Path(__file__).resolve().parents[1]
-    manifest_path = cto_root / "MANIFEST_v1.13.0.sha256.json"
+    manifest_path = cto_root / "MANIFEST_v1.14.0.sha256.json"
     registry_path = output_dir / "registry" / "supela-registry.jsonl"
     attestation_path = output_dir / "supela-multiai-attestation.json"
 

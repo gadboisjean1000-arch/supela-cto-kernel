@@ -1,10 +1,10 @@
 {
-  "title": "Supela CTO Kernel (v1.13.0): Executable Governance Kernel (CTO-01..CTO-16) & Formal EaaS Engine",
+  "title": "Supela CTO Kernel (v1.14.0): Executable Governance Kernel (CTO-01..CTO-17) & Unicode Guard DLQ",
   "upload_type": "software",
   "access_right": "open",
   "license": "Apache-2.0",
-  "version": "1.13.0",
-  "publication_date": "2026-12-07",
+  "version": "1.14.0",
+  "publication_date": "2026-12-08",
   "creators": [
     {
       "name": "Gadbois, Jean-François",
@@ -12,10 +12,12 @@
       "orcid": "0009-0001-5361-6795"
     }
   ],
-  "description": "<p>Supela CTO Kernel (<code>v1.13.0</code>) is an executable fail-closed governance and epistemic verification kernel spanning <strong>CTO-01 through CTO-16</strong> (183/183 local verification checks). It combines cryptographic authority/permission separation, strict epistemic boundaries, relational emergence criteria, adversarial inter-AI evidence buses, material execution-chain guards, SGF-01 PKI/Merkle WORM sealing, F_{p^2} STARK/FRI proofs, RFC 3161 TSA client checks, and the formal <strong>EaaS</strong> engine (4 relations, weighted AND/OR clauses, Tarjan SCC anti-self-validation, kernel-verified external anchors, epistemic vs structural Reset, fundamental rights supremacy, and SHA-256 4D audit history).</p><p><strong>Honest scope &amp; unproven_assumptions:</strong> Local tests establish deterministic behavior of the local code under declared graphs and local loopback/DPAPI environments; external CMS PKIX chain verification and undeclared external common-cause absence remain outside local proof scope.</p>",
+  "description": "<p>Supela CTO Kernel (<code>v1.14.0</code>) is an executable fail-closed governance and epistemic verification kernel spanning <strong>CTO-01 through CTO-17</strong> (187/187 local audit checks plus unified cross-stack verification across <code>supela_paquet</code>, <code>supela_windows_boot</code> v0.14.0, and <code>supela_unicode_guard</code>). It combines cryptographic authority/permission separation, strict epistemic boundaries, relational emergence criteria, adversarial inter-AI evidence buses, material execution-chain guards, SGF-01 PKI/Merkle WORM sealing, F_{p^2} STARK/FRI proofs, RFC 3161 TSA client checks, the formal <strong>EaaS</strong> engine (CTO-16), and <strong>CTO-17 Unicode Guard</strong> (6 deterministic locks, UTS #39 skeleton uniqueness, SHA-256 hash-chained DLQ, fixed-point anti-injection sanitization, anti-Trojan-Source scan across 54 Python files, and fail-closed kernel/bus wrappers).</p><p><strong>Honest scope &amp; unproven_assumptions:</strong> Local tests establish deterministic behavior of the local code under declared graphs and local loopback/DPAPI environments; external CMS PKIX chain verification and undeclared external common-cause absence remain outside local proof scope.</p>",
   "keywords": [
     "Supela",
     "EaaS",
+    "Unicode Guard",
+    "UTS #39",
     "Tarjan SCC",
     "Fail-Closed",
     "Governance Kernel",

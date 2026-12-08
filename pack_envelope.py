@@ -402,8 +402,8 @@ def generate_envelope() -> dict[str, Any]:
                     all_ok = False
                     boot_json = {}
 
-    kernel_manifest = json.loads((CTO_ROOT / "MANIFEST_v1.13.0.sha256.json").read_text(encoding="utf-8"))
-    boot_manifest = json.loads((BOOT_DIR / "MANIFEST_BOOT_v0.13.0.sha256.json").read_text(encoding="utf-8"))
+    kernel_manifest = json.loads((CTO_ROOT / "MANIFEST_v1.14.0.sha256.json").read_text(encoding="utf-8"))
+    boot_manifest = json.loads((BOOT_DIR / "MANIFEST_BOOT_v0.14.0.sha256.json").read_text(encoding="utf-8"))
 
     gov = boot_json.get("kernel_governance", {})
     if (
@@ -419,7 +419,7 @@ def generate_envelope() -> dict[str, Any]:
     payload = {
         "schema_version": "supela-proof-envelope/v1",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "kernel_version": str(kernel_manifest.get("version", "1.13.0")),
+        "kernel_version": str(kernel_manifest.get("version", "1.14.0")),
         "overall_status": "PASS" if all_ok else "FAIL",
         "manifests": {
             "kernel_manifest_id": str(kernel_manifest.get("manifest_id", "")),

@@ -1,4 +1,4 @@
-# Supela CTO Kernel (`v1.13.0`)
+# Supela CTO Kernel (`v1.14.0`)
 
 Noyau minimal exécutable vérifiant le système de référence transversal de Supela :
 
@@ -78,6 +78,9 @@ Noyau minimal exécutable vérifiant le système de référence transversal de S
    - **Séparation structurelle vs épistémique (`SPEC_CTO_16_EAAS_CYCLES_ANCHORS_RESET.md`, `eaas_engine.py`)** : `DEPENDENCY` vs `JUSTIFICATION` vs `ALTERNATIVE_PATH` vs `INVALIDATION`, clauses pondérées ET/OU (`threshold`, `require_all`), et séparation stricte `epistemic_reset` vs `structural_reset` avec historique 4D chaîné en SHA-256 (`verify_history_chain`).
    - **Cycles Tarjan & Verrou d'ancrage externe** : zéro auto-validation cyclique ; en mode noyau raccordé, un ancrage externe exige source `ACTIVE`, preuve vérifiée non expirée, autorité active non-IA, absence de $\Pi_0$, et indépendance généalogique vis-à-vis du cycle.
    - **Indépendance des voies, droits fondamentaux & juridictions plurielles** : `check_path_independence` détecte les lignées partagées, `FundamentalRightInviolableError` protège les droits fondamentaux, et l'export d'audit JSON/Markdown publie les limites honnêtes.
+17. **CTO-17 (Frontière Unicode Déterministe, Squelette UTS #39, DLQ SHA-256 & Pont Opérationnel — `v1.14.0`)** :
+   - **Six verrous déterministes (`SPEC_CTO_17_UNICODE_GUARD_DLQ.md`, `unicode_guard.py`)** : décodage UTF-8 strict + plafond `Mn <= 2`, rejet `Cf/Cc/Cs/Co/Cn/No`, 4 profils fermés (`TECHNICAL_ASCII`, `MULTILINGUAL_ID`, `MATH_EXPRESSION` sans `NFKC`, `FREE_TEXT_SAFE`), idempotence $C(C(x))=C(x)$, assainissement au point fixe (`sanitize_fixed_point`).
+   - **DLQ chaînée SHA-256 & Ponts Noyau/Bus** : `CanonicalEntityStore` (`UNIQUE(canonical_skeleton)` + `quarantine_dlq`), `UnicodeGuardedSupelaKernel` (invariance de `kernel.state_hash()` sous attaques Unicode/homoglyphes) et `UnicodeGuardedAdversarialBus` (CTO-10).
 
 ## Commandes de vérification
 

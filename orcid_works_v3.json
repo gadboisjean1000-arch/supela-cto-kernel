@@ -2,17 +2,17 @@
   "schema": "orcid-works-v3-bundle/1.0",
   "orcid": "0009-0001-5361-6795",
   "orcid_uri": "https://orcid.org/0009-0001-5361-6795",
-  "generated_at_utc": "2026-12-07T16:26:00+00:00",
+  "generated_at_utc": "2026-12-08T15:18:00+00:00",
   "remote_push_executed": false,
   "honesty_note": "Export ORCID Work v3.0 généré localement. Aucun dépôt distant exécuté sans jeton OAuth2.",
   "works": [
     {
       "title": {
         "title": {
-          "value": "Supela CTO Kernel v1.13.0 (CTO-01..CTO-16)"
+          "value": "Supela CTO Kernel v1.14.0 (CTO-01..CTO-17)"
         },
         "subtitle": {
-          "value": "Noyau de gouvernance fail-closed, moteur formel EaaS, STARK/FRI F_{p^2} et client RFC 3161"
+          "value": "Noyau de gouvernance fail-closed, moteur formel EaaS, CTO-17 Unicode Guard / DLQ SHA-256, STARK/FRI F_{p^2} et client RFC 3161"
         }
       },
       "type": "software",
@@ -24,15 +24,15 @@
           "value": "12"
         },
         "day": {
-          "value": "07"
+          "value": "08"
         }
       },
-      "short-description": "Suite locale CTO-01..CTO-16 avec moteur EaaS (4 relations, clauses ET/OU, Tarjan SCC, ancrages verifies noyau, double Reset) et limites honnetes explicites.",
+      "short-description": "Suite locale CTO-01..CTO-17 (187/187) avec moteur EaaS, garde Unicode déterministe (6 verrous, squelette UTS #39, DLQ SHA-256, scan anti-Trojan Source sur 54 fichiers) et preuves RFC 3161.",
       "external-ids": {
         "external-id": [
           {
             "external-id-type": "other-id",
-            "external-id-value": "SUPELA-CTO-KERNEL-v1.13.0",
+            "external-id-value": "SUPELA-CTO-KERNEL-v1.14.0",
             "external-id-relationship": "self"
           }
         ]

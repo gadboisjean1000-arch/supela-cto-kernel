@@ -1,0 +1,42 @@
+{
+  "schema": "supela-rfc3161-proof/v1",
+  "version": "1.14.0",
+  "mode": "local_loopback_tsa",
+  "generated_utc": "2026-12-08T15:17:45.060695+00:00",
+  "targets": {
+    "manifest_path": "MANIFEST_v1.14.0.sha256.json",
+    "manifest_bundle_sha256": "32e5f18b4c15d112b0906f62193670098cd58e83f660e5d45950c7e8addbaa19",
+    "manifest_file_sha256": "262bdd2b328db72d9fd3630336e1ac64f3669462ff1fa76e9ee6b03a351cef6b",
+    "envelope_path": "supela_proof_envelope_v1.14.0.json",
+    "envelope_file_sha256": "14c812e0ad881f25de4327094165f28cccfc3fab9b2df78f5156baab3f57590d"
+  },
+  "receipts": {
+    "manifest_bundle": {
+      "tsa_url": "http://127.0.0.1:1890/tsa",
+      "target_sha256_hex": "32e5f18b4c15d112b0906f62193670098cd58e83f660e5d45950c7e8addbaa19",
+      "nonce": 4542999972790797278,
+      "pki_status": 0,
+      "serial_number": 101,
+      "gen_time_utc": "20261201143000Z",
+      "imprint_hex": "32e5f18b4c15d112b0906f62193670098cd58e83f660e5d45950c7e8addbaa19",
+      "tstinfo_der_b64": "MFoCAQEGBCoDBAEwMTANBglghkgBZQMEAgEFAAQgMuXxi0wV0RKwkG9iGTZwCYzVjoP2YOXUWVDH6K3bqhkCAWUYDzIwMjYxMjAxMTQzMDAwWgIIPwv6Z8jOA94=",
+      "response_sha256": "215d0d257b915298a8b117a1ca3fc7e92b03c2e558a2260d317a383f0750ebeb",
+      "cms_signature_verified": false,
+      "verification_scope": "RFC3161_IMPRINT_AND_NONCE_VERIFIED_CMS_CHAIN_OFFLINE_UNCHECKED"
+    },
+    "proof_envelope": {
+      "tsa_url": "http://127.0.0.1:1890/tsa",
+      "target_sha256_hex": "14c812e0ad881f25de4327094165f28cccfc3fab9b2df78f5156baab3f57590d",
+      "nonce": 1237152126218602471,
+      "pki_status": 0,
+      "serial_number": 101,
+      "gen_time_utc": "20261201143000Z",
+      "imprint_hex": "14c812e0ad881f25de4327094165f28cccfc3fab9b2df78f5156baab3f57590d",
+      "tstinfo_der_b64": "MFoCAQEGBCoDBAEwMTANBglghkgBZQMEAgEFAAQgFMgS4K2IHyXeQycJQWXyjMz8P6ubLfePUVa6qz9XWQ0CAWUYDzIwMjYxMjAxMTQzMDAwWgIIESs/TdhhB+c=",
+      "response_sha256": "e9e20787df474b168e182d38306a6bfad4fe71453f79553248faaadbb866a3eb",
+      "cms_signature_verified": false,
+      "verification_scope": "RFC3161_IMPRINT_AND_NONCE_VERIFIED_CMS_CHAIN_OFFLINE_UNCHECKED"
+    }
+  },
+  "honest_scope": "Reçu RFC 3161 loopback CTO-07 (serveur TSA local éphémère, cms_signature_verified=false)."
+}

@@ -37,6 +37,7 @@ from tests.test_cto_13_sgf01_swarm_and_pki import TestCTO13SGF01SwarmAndPKI
 from tests.test_cto_14_section_x_exponential import TestCTO14SectionXExponential
 from tests.test_cto_15_fp2_stark_and_rfc3161 import TestCTO15Fp2StarkAndRFC3161
 from tests.test_cto_16_eaas_engine import TestCTO16EaaSEngine
+from tests.test_cto_17_unicode_guard import TestCTO17UnicodeGuard
 
 
 @dataclass(frozen=True)
@@ -86,8 +87,9 @@ def main() -> int:
         _run_case_class("CTO-14 SECTION X (MERKLE-DAG, O(log n) CONSISTENCY, STARK/FRI, MESH & RFC 3161)", TestCTO14SectionXExponential),
         _run_case_class("CTO-15 F_p^2 >=100-BIT STARK/FRI & CTO-07 RFC 3161 TSA CLIENT", TestCTO15Fp2StarkAndRFC3161),
         _run_case_class("CTO-16 EAAS ENGINE (4 RELATIONS, TARJAN CYCLES, VERIFIED ANCHORS, RESET)", TestCTO16EaaSEngine),
+        _run_case_class("CTO-17 UNICODE GUARD (6 LOCKS, UTS #39 SKELETON, DLQ SHA-256, KERNEL/BUS)", TestCTO17UnicodeGuard),
     ]
-    print("=== SUPELA CTO AUDIT (CTO-01 + CTO-02 + CTO-03 + CTO-04 + CTO-05 + CTO-06 + CTO-07 + CTO-08 + CTO-09 + CTO-10 + CTO-11 + CTO-12 + CTO-13 + CTO-14 + CTO-15 + CTO-16) ===")
+    print("=== SUPELA CTO AUDIT (CTO-01 + CTO-02 + CTO-03 + CTO-04 + CTO-05 + CTO-06 + CTO-07 + CTO-08 + CTO-09 + CTO-10 + CTO-11 + CTO-12 + CTO-13 + CTO-14 + CTO-15 + CTO-16 + CTO-17) ===")
     all_ok = True
     total_tests = 0
     total_passed = 0
