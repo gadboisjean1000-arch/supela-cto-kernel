@@ -47,18 +47,23 @@ class SuiteReport:
     passed: int
     failed: int
     errors: int
+    skipped: int
 
 
 def _run_case_class(name: str, cls: type[unittest.TestCase]) -> SuiteReport:
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(cls)
     result = unittest.TestResult()
     suite.run(result)
+    failed = len(result.failures)
+    errors = len(result.errors)
+    skipped = len(result.skipped)
     return SuiteReport(
         name=name,
         total=result.testsRun,
-        passed=result.testsRun - len(result.failures) - len(result.errors),
-        failed=len(result.failures),
-        errors=len(result.errors),
+        passed=result.testsRun - failed - errors - skipped,
+        failed=failed,
+        errors=errors,
+        skipped=skipped,
     )
 
 
@@ -93,14 +98,27 @@ def main() -> int:
     all_ok = True
     total_tests = 0
     total_passed = 0
+    total_skipped = 0
     for r in reports:
         total_tests += r.total
         total_passed += r.passed
-        status = "PASS" if (r.failed == 0 and r.errors == 0) else "FAIL"
-        if status != "PASS":
+        total_skipped += r.skipped
+        if r.failed or r.errors:
+            status = "FAIL"
             all_ok = False
-        print(f"[{status}] {r.name}: {r.passed}/{r.total} (failures={r.failed}, errors={r.errors})")
-    print(f"TOTAL: {total_passed}/{total_tests}")
+        elif r.skipped:
+            status = "INCOMPLETE"
+        else:
+            status = "PASS"
+        print(
+            f"[{status}] {r.name}: {r.passed}/{r.total} "
+            f"(failures={r.failed}, errors={r.errors}, skipped={r.skipped})"
+        )
+    # Denominator is tests that ran to a pass/fail. Skips stay out of both numbers
+    # so a skipped bridge is not a pass, and a fully executed suite still matches.
+    print(f"TOTAL: {total_passed}/{total_tests - total_skipped} (skipped={total_skipped})")
+    if total_skipped:
+        print("AUDIT NOTE: skipped tests were not executed and are not counted as passed.")
     return 0 if all_ok else 1
 
 

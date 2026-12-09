@@ -23,13 +23,20 @@ from supela_kernel import (
     sync_epistemic_engine_to_kernel,
 )
 
-# Import real SupelaEngine from sibling scratch project for end-to-end case verification
+# Import real SupelaEngine from sibling scratch project for end-to-end case verification.
+# This repository does not vendor that checkout; the bridge test is skipped only when the directory is absent.
 _WINDOWS_BOOT_DIR = Path(__file__).resolve().parents[2] / "supela_windows_boot"
-if str(_WINDOWS_BOOT_DIR) not in sys.path:
+_SIBLING_BOOT_PRESENT = _WINDOWS_BOOT_DIR.is_dir()
+if _SIBLING_BOOT_PRESENT and str(_WINDOWS_BOOT_DIR) not in sys.path:
     sys.path.insert(0, str(_WINDOWS_BOOT_DIR))
 
-from supela.engine import SupelaEngine  # type: ignore  # noqa: E402
-from supela.models import ChannelReliability, SensorDescriptor  # type: ignore  # noqa: E402
+if _SIBLING_BOOT_PRESENT:
+    from supela.engine import SupelaEngine  # type: ignore  # noqa: E402
+    from supela.models import ChannelReliability, SensorDescriptor  # type: ignore  # noqa: E402
+else:
+    SupelaEngine = None  # type: ignore[assignment]
+    ChannelReliability = None  # type: ignore[assignment]
+    SensorDescriptor = None  # type: ignore[assignment]
 
 
 def _seed_base_gate_context(
@@ -697,6 +704,8 @@ class TestCTO05RelationalEmergence(unittest.TestCase):
                 HardenedSupelaKernel(storage_path=db_path)
 
     def test_10_concrete_supela_engine_cross_channel_emergence_bridge(self) -> None:
+        if SupelaEngine is None or SensorDescriptor is None or ChannelReliability is None:
+            self.skipTest("Sibling repository supela_windows_boot is not present; SupelaEngine bridge is not executed.")
         engine = SupelaEngine()
         for sid, domain in (("sensor_clock", "timing"), ("sensor_mem", "memory")):
             engine.register_sensor(
