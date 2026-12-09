@@ -22,10 +22,9 @@ from supela_kernel import (
 )
 
 _PAQUET_SUPELA_DIR = Path(__file__).resolve().parents[2] / "supela_paquet" / "supela"
-if str(_PAQUET_SUPELA_DIR) not in sys.path:
+_PAQUET_PRESENT = _PAQUET_SUPELA_DIR.is_dir()
+if _PAQUET_PRESENT and str(_PAQUET_SUPELA_DIR) not in sys.path:
     sys.path.insert(0, str(_PAQUET_SUPELA_DIR))
-
-from supela_authority import AuthorityOriginBreach as PaquetBreach, KernelGrantPolicy  # type: ignore  # noqa: E402
 
 
 def _load_paquet_supela():
@@ -36,9 +35,17 @@ def _load_paquet_supela():
     return mod
 
 
-_PAQUET_SUPELA = _load_paquet_supela()
-Q = _PAQUET_SUPELA.EpistemicState
-SupelaNetProbe = _PAQUET_SUPELA.SupelaNetProbe
+if _PAQUET_PRESENT:
+    from supela_authority import AuthorityOriginBreach as PaquetBreach, KernelGrantPolicy  # type: ignore  # noqa: E402
+
+    _PAQUET_SUPELA = _load_paquet_supela()
+    Q = _PAQUET_SUPELA.EpistemicState
+    SupelaNetProbe = _PAQUET_SUPELA.SupelaNetProbe
+else:
+    PaquetBreach = None  # type: ignore[assignment]
+    KernelGrantPolicy = None  # type: ignore[assignment]
+    Q = None  # type: ignore[assignment]
+    SupelaNetProbe = None  # type: ignore[assignment]
 
 
 def _seed_grant_principals_and_parent(
@@ -504,6 +511,8 @@ class TestCTO07CapabilityPermissionGrants(unittest.TestCase):
                 HardenedSupelaKernel(storage_path=db_path, require_registered_principals=True, require_attested_governance=True)
 
     def test_08_supela_netprobe_with_kernel_grant_policy_blocks_ouvrir_on_denial(self) -> None:
+        if SupelaNetProbe is None or KernelGrantPolicy is None or PaquetBreach is None or Q is None:
+            self.skipTest("Sibling repository supela_paquet is not present; net probe bridge is not executed.")
         k = HardenedSupelaKernel(require_registered_principals=True, require_attested_governance=True)
         _seed_grant_principals_and_parent(k)
         k.apply_event(

@@ -22,10 +22,14 @@ from supela_kernel import (
 )
 
 _WINDOWS_BOOT_DIR = Path(__file__).resolve().parents[2] / "supela_windows_boot"
-if str(_WINDOWS_BOOT_DIR) not in sys.path:
+_SIBLING_BOOT_PRESENT = _WINDOWS_BOOT_DIR.is_dir()
+if _SIBLING_BOOT_PRESENT and str(_WINDOWS_BOOT_DIR) not in sys.path:
     sys.path.insert(0, str(_WINDOWS_BOOT_DIR))
 
-from supela.engine import SupelaEngine  # type: ignore  # noqa: E402
+if _SIBLING_BOOT_PRESENT:
+    from supela.engine import SupelaEngine  # type: ignore  # noqa: E402
+else:
+    SupelaEngine = None  # type: ignore[assignment]
 
 
 def _seed_attested_human_context(
@@ -723,6 +727,8 @@ class TestCTO06AIGovernanceBoundary(unittest.TestCase):
                 HardenedSupelaKernel(storage_path=db_path, require_attested_governance=True)
 
     def test_10_bridge_forwards_kernel_collusion_signals_to_supela_engine_p3(self) -> None:
+        if SupelaEngine is None:
+            self.skipTest("Sibling repository supela_windows_boot is not present; SupelaEngine bridge is not executed.")
         k = HardenedSupelaKernel()
         k.apply_event(
             Event(

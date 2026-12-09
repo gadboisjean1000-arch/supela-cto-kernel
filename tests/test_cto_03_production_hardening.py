@@ -21,17 +21,25 @@ from supela_kernel import (
     sync_epistemic_engine_to_kernel,
 )
 
-# Import real SupelaEngine from sibling scratch project for bridge verification
+# Import real SupelaEngine from sibling scratch project for bridge verification.
+# This repository does not vendor that checkout; the bridge test is skipped only when the directory is absent.
 _WINDOWS_BOOT_DIR = Path(__file__).resolve().parents[2] / "supela_windows_boot"
-if str(_WINDOWS_BOOT_DIR) not in sys.path:
+_SIBLING_BOOT_PRESENT = _WINDOWS_BOOT_DIR.is_dir()
+if _SIBLING_BOOT_PRESENT and str(_WINDOWS_BOOT_DIR) not in sys.path:
     sys.path.insert(0, str(_WINDOWS_BOOT_DIR))
 
-from supela.engine import SupelaEngine  # type: ignore  # noqa: E402
-from supela.models import (  # type: ignore  # noqa: E402
-    ChannelReliability,
-    ConclusionState,
-    SensorDescriptor,
-)
+if _SIBLING_BOOT_PRESENT:
+    from supela.engine import SupelaEngine  # type: ignore  # noqa: E402
+    from supela.models import (  # type: ignore  # noqa: E402
+        ChannelReliability,
+        ConclusionState,
+        SensorDescriptor,
+    )
+else:
+    SupelaEngine = None  # type: ignore[assignment]
+    ChannelReliability = None  # type: ignore[assignment]
+    ConclusionState = None  # type: ignore[assignment]
+    SensorDescriptor = None  # type: ignore[assignment]
 
 
 def _seed_kernel(
@@ -307,6 +315,8 @@ class TestCTO03SupelaEngineBridge(unittest.TestCase):
     """Real bridge between SupelaEngine (P-3..Reopening) and HardenedSupelaKernel."""
 
     def test_engine_discredited_sensor_downgrades_gate_while_preserving_O(self) -> None:
+        if SupelaEngine is None or SensorDescriptor is None or ChannelReliability is None or ConclusionState is None:
+            self.skipTest("Sibling repository supela_windows_boot is not present; SupelaEngine bridge is not executed.")
         engine = SupelaEngine()
         engine.register_sensor(
             SensorDescriptor(

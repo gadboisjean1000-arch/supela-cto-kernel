@@ -49,7 +49,7 @@ def seal() -> None:
     print(f"MANIFEST SEALED: {len(files)} files, bundle_sha256={manifest['bundle_sha256']}")
 
 
-def verify() -> int:
+def _verify_current_tree() -> int:
     if not MANIFEST_PATH.exists():
         print("MANIFEST MISSING")
         return 1
@@ -74,6 +74,42 @@ def verify() -> int:
 
     print(f"MANIFEST OK: {len(actual_files)} files verified, bundle_sha256={manifest['bundle_sha256']}")
     return 0
+
+
+def _verify_historical_bundles() -> int:
+    """Recompute each older manifest's bundle digest. File bytes are a snapshot and are not on this tree."""
+    rc = 0
+    for path in sorted(ROOT.glob("MANIFEST_v*.sha256.json")):
+        if path.resolve() == MANIFEST_PATH.resolve():
+            continue
+        try:
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            print(f"MANIFEST JSON INVALID: {path.name}: {exc}")
+            rc = 1
+            continue
+        files = manifest.get("files")
+        recorded = manifest.get("bundle_sha256")
+        if not isinstance(files, dict) or not isinstance(recorded, str):
+            print(f"MANIFEST SCHEMA INVALID: {path.name}")
+            rc = 1
+            continue
+        if _bundle_digest(files) != recorded:
+            print(f"MANIFEST BUNDLE HASH MISMATCH: {path.name}")
+            rc = 1
+            continue
+        print(
+            f"MANIFEST BUNDLE OK: {path.name} ({len(files)} recorded files; "
+            "historical snapshot, file bytes are not compared to the working tree)"
+        )
+    return rc
+
+
+def verify() -> int:
+    rc = _verify_current_tree()
+    if _verify_historical_bundles() != 0:
+        rc = 1
+    return rc
 
 
 def main() -> int:
