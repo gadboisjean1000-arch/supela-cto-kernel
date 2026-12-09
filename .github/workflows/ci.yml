@@ -41,7 +41,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Verify SHA-256 manifests
-        run: python -I seal_manifest.py --verify
+        run: python -X utf8 -I seal_manifest.py --verify
 
       - name: Unified verification
-        run: python -I verify_all_supela.py
+        run: python -X utf8 -I verify_all_supela.py

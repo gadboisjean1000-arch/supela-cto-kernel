@@ -56,8 +56,8 @@
     "tests/test_cto_15_fp2_stark_and_rfc3161.py": "dc1973a7b398f924aaa718bb2af65f1491d50c7b04f840204bb2fc858981584c",
     "tests/test_cto_16_eaas_engine.py": "b58e5ac28bcad7a1405c5a7812bcbaf2da6a87fdae35daa807c201bed84b1dce",
     "tests/test_cto_17_unicode_guard.py": "27cd760da4c64b460efe8069fe6833cd2ecd991b9dd0a9377d879db3ac842e91",
-    "verify_all_supela.py": "e22368c91f455436b970627d3166561c2d9646443c3288311f1466b5f82ecfe6",
+    "verify_all_supela.py": "843e354d2fe976c0fd7bfa8ebc8574c646f19f63db068a640ffad34c1510f0aa",
     "verify_sovereign_bundle.py": "6869841eb8f7a86a3dcb8c6bb7985825488021292bf2f3dedb977c676319220b"
   },
-  "bundle_sha256": "21ed018075eae031227ed21ea2680feb9ef7421ed1adaa4f8bdac8d2b9adc548"
+  "bundle_sha256": "b687a3eb6df472a3aee9fb3e02ce06ab863580add9b245b94a62064202441206"
 }

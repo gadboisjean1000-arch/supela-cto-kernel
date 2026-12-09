@@ -16,13 +16,40 @@ PAQUET_DIR = SCRATCH_ROOT / "supela_paquet" / "supela"
 BOOT_DIR = SCRATCH_ROOT / "supela_windows_boot"
 
 
+def _with_utf8_mode(cmd: list[str]) -> list[str]:
+    """-I ignores PYTHONUTF8. -X utf8 still selects UTF-8 mode on Windows consoles."""
+    if not cmd or cmd[0] != sys.executable or "-X" in cmd:
+        return cmd
+    return [cmd[0], "-X", "utf8", *cmd[1:]]
+
+
+def _safe_print(text: str) -> None:
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+        payload = (text + "\n").encode(encoding, errors="replace")
+        buffer = getattr(sys.stdout, "buffer", None)
+        if buffer is None:
+            return
+        buffer.write(payload)
+        buffer.flush()
+
+
 def _run_step(label: str, cmd: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
     print(f"\n=== {label} ===")
-    proc = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    proc = subprocess.run(
+        _with_utf8_mode(cmd),
+        cwd=str(cwd),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     if proc.stdout:
-        print(proc.stdout.strip())
+        _safe_print(proc.stdout.strip())
     if proc.returncode != 0 and proc.stderr:
-        print(proc.stderr.strip())
+        _safe_print(proc.stderr.strip())
     if proc.returncode != 0:
         raise RuntimeError(f"{label} failed with exit code {proc.returncode}")
     return proc
