@@ -3,7 +3,7 @@
   "version": "1.14.0",
   "files": {
     "README.md": "0be9b1a2507be73d225ec5a17adfe0e81c77e54be7684966c914fd104404a0e3",
-    "SECURITY.md": "de0d97d9acdcad25d70b066aaf3075f8f109796695af4ffff425024a5205cac6",
+    "SECURITY.md": "c68c42f3731c666dff8b5a96926b0ac9cc679b10acafb5d920bd882fda5e4922",
     "SPEC_CTO_05_EMERGENCE_RELATIONNELLE.md": "068108620b4156666f7e85647e5da54d195f25795ee38eabaddfcbd6f185609b",
     "SPEC_CTO_06_GOUVERNANCE_IA_ATTESTATION.md": "b46e41c6491b4cd741925cf434c8444af557153d13d1e5a0e36df8d0abfa24f0",
     "SPEC_CTO_07_CAPACITE_PERMISSION_GRANTS.md": "8a4a4f876a1e8163621f53def9e4c528bcf1067306a8b7e6bbdd54b8f0c16902",
@@ -18,7 +18,7 @@
     "SPEC_CTO_16_EAAS_CYCLES_ANCHORS_RESET.md": "d55417354d0171274934335bd0c88045f0aaebe284f05a7e507bd531ae4ee446",
     "SPEC_CTO_17_UNICODE_GUARD_DLQ.md": "75e9b06d2c8457c969009668ede13f01c6e9f3237a5ca7a71ed06e60386efcf8",
     "pack_envelope.py": "66f72cc64645ef59c7d6bebdc468c1444ca0894694124b446397413353c3157c",
-    "run_cto_audit.py": "0cf3b9c7639b626262ac1603d4a3d3df4455ab8ff9755e14888554a073c382e6",
+    "run_cto_audit.py": "df7cd79b4ca135eddc3216b93e204526687fab7e76c8a45687dce97347b72ee6",
     "seal_manifest.py": "90e436ff5208e8575b07f4056c88d146d04baa1d9266336ec738a2a3a2a6e632",
     "stamp_release_rfc3161.py": "4806e72f20d488f66f7d5e4d08da0224566732cf07e515e8e5b55f4a441f3fb8",
     "supela_kernel/__init__.py": "4a85934998782a0baff2a7bd8e1935476c4167515a543f19e66c37bacc262d15",
@@ -56,8 +56,8 @@
     "tests/test_cto_15_fp2_stark_and_rfc3161.py": "dc1973a7b398f924aaa718bb2af65f1491d50c7b04f840204bb2fc858981584c",
     "tests/test_cto_16_eaas_engine.py": "b58e5ac28bcad7a1405c5a7812bcbaf2da6a87fdae35daa807c201bed84b1dce",
     "tests/test_cto_17_unicode_guard.py": "27cd760da4c64b460efe8069fe6833cd2ecd991b9dd0a9377d879db3ac842e91",
-    "verify_all_supela.py": "843e354d2fe976c0fd7bfa8ebc8574c646f19f63db068a640ffad34c1510f0aa",
+    "verify_all_supela.py": "bac05317a80d30dac3a6cf515ce50a8774db5f382df135d8401655acd2a1fc84",
     "verify_sovereign_bundle.py": "6869841eb8f7a86a3dcb8c6bb7985825488021292bf2f3dedb977c676319220b"
   },
-  "bundle_sha256": "b687a3eb6df472a3aee9fb3e02ce06ab863580add9b245b94a62064202441206"
+  "bundle_sha256": "a2bbaffc6d24e2e8e18773862e378e69bdb8fa190dbec301d8d48b94da105ec6"
 }

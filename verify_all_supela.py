@@ -205,6 +205,8 @@ def main() -> int:
     boot_supela = BOOT_DIR / "supela"
     if boot_supela.is_dir():
         scan_roots.append(boot_supela)
+    if unicode_guard_dir.is_dir():
+        scan_roots.append(unicode_guard_dir)
     for root_dir in scan_roots:
         for py_file in sorted(root_dir.rglob("*.py")):
             if "__pycache__" in py_file.parts:

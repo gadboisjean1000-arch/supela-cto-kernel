@@ -10,6 +10,8 @@ Le canal prévu est le signalement privé GitHub de **ce** dépôt (Private Vuln
 
 <https://github.com/gadboisjean1000-arch/supela-cto-kernel/security/advisories/new>
 
+Si ce formulaire n'accepte pas le rapport, le signalement privé n'est pas activé sur le dépôt. Aucune autre adresse privée n'est publiée ici. N'ouvrez pas d'issue publique pour contourner cela : le mainteneur doit activer lui-même Private Vulnerability Reporting.
+
 Un mainteneur unique accuse réception sous **7 jours**. Il n'y a pas de délai garanti de correction : le suivi dépend de la gravité et de la disponibilité de cette personne.
 
 ## Versions prises en charge
