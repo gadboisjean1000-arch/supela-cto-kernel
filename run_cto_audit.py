@@ -114,7 +114,9 @@ def main() -> int:
             f"[{status}] {r.name}: {r.passed}/{r.total} "
             f"(failures={r.failed}, errors={r.errors}, skipped={r.skipped})"
         )
-    print(f"TOTAL: {total_passed}/{total_tests} (skipped={total_skipped})")
+    # Denominator is tests that ran to a pass/fail. Skips stay out of both numbers
+    # so a skipped bridge is not a pass, and a fully executed suite still matches.
+    print(f"TOTAL: {total_passed}/{total_tests - total_skipped} (skipped={total_skipped})")
     if total_skipped:
         print("AUDIT NOTE: skipped tests were not executed and are not counted as passed.")
     return 0 if all_ok else 1
