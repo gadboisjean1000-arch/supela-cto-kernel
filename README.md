@@ -132,3 +132,10 @@ Wheeppp <256003290+gadboisjean1000-arch@users.noreply.github.com>
 
 Vérification par un tiers : `git verify-tag v0.2`, puis comparer l'empreinte
 ci-dessus à une source indépendante (keyserver ou canal séparé).
+
+Ancres indépendantes de la clé de signature :
+
+- `https://keys.openpgp.org` — recherche par adresse :
+  `gadboisjean1000@gmail.com` (UID vérifié par courriel)
+- `https://github.com/gadboisjean1000-arch.gpg` — clés GPG publiées
+  par GitHub, liées au compte vérifié
