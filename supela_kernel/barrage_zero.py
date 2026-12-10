@@ -41,6 +41,17 @@ class BarrageResult:
     action: str
 
 
+# Criteres de sortie du zero, decides a froid et figes ici.
+# Unicite : la seule justification de quitter STOP_0 est une incidence
+# non nulle positivement demontree dans la portee courante. Un changement
+# d'etat n'autorise pas a recycler un zero ancien : il impose une nouvelle
+# evaluation, dont le resultat par defaut est UNKNOWN.
+EXIT_CRITERIA = {
+    "leave_stop_0": ("PROVEN_INCIDENCE_IN_SCOPE",),
+    "stale_zero_on_state_change": "REQUIRES_NEW_EVALUATION",
+}
+
+
 def barrage_zero(incidence: Incidence, scope: Scope) -> BarrageResult:
     # ZERO : incidence positivement etablie nulle dans cette portee.
     # Rien ne justifie de quitter le zero.

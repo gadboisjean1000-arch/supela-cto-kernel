@@ -1,11 +1,11 @@
 {
   "files": {
-    "supela_kernel/barrage_zero.py": "0b7cc20022d274f131dfaacccf2777dd2702ac9a115c367f003e8c4e930c108e",
-    "tests/test_cto_18_barrage_zero.py": "fcd9c4d551710abfa01c6a3a5d12e7621874284e6bf310a6685e834f2800c1e3"
+    "supela_kernel/barrage_zero.py": "b2a686e3b39dcd942555f41fdf03e28f138ddd583bce3c285e6b06648160e772",
+    "tests/test_cto_18_barrage_zero.py": "3d684a25bba5b92cc7db081d9e75eac7dfee3a69e6fa92221d337b82b1c3a85c"
   },
   "format": "manifest-cto18/v0.1",
-  "manifest_id": "SUPELA-CTO18-BARRAGE-0-v0.1",
+  "manifest_id": "SUPELA-CTO18-BARRAGE-0-v0.2",
   "test_suite": "CTO-18",
   "tests_failed": 0,
-  "tests_passed": 16
+  "tests_passed": 18
 }

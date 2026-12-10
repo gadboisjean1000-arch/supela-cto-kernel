@@ -9,7 +9,13 @@ Chaque test tente de casser le contrat :
 
 import unittest
 
-from supela_kernel.barrage_zero import BarrageResult, Incidence, Scope, barrage_zero
+from supela_kernel.barrage_zero import (
+    EXIT_CRITERIA,
+    BarrageResult,
+    Incidence,
+    Scope,
+    barrage_zero,
+)
 
 V1 = Scope(target="X", domain="D", state_version="v1")
 
@@ -157,6 +163,26 @@ class TestAdversarialDuDialogue(unittest.TestCase):
         r = barrage_zero(Incidence.ZERO, V1)
         with self.assertRaises(Exception):
             r.propagate = True
+
+    # --- Criteres de sortie du zero, decides a froid ---
+
+    def test_exit_from_zero_has_single_justified_path(self):
+        self.assertEqual(EXIT_CRITERIA["leave_stop_0"], ("PROVEN_INCIDENCE_IN_SCOPE",))
+
+        # Repeter le zero ne produit jamais une justification de sortie.
+        for _ in range(3):
+            self.assertEqual(barrage_zero(Incidence.ZERO, V1).action, "STOP_0")
+
+        # L'unique sortie reelle est la demonstration d'incidence.
+        escaped = barrage_zero(Incidence.PROVEN, V1)
+        self.assertEqual(escaped.action, "RECALCULATE_PROVEN_CONE")
+
+    def test_stale_zero_requires_new_evaluation(self):
+        self.assertEqual(
+            EXIT_CRITERIA["stale_zero_on_state_change"], "REQUIRES_NEW_EVALUATION"
+        )
+        new_state = barrage_zero(Incidence.UNKNOWN, Scope("X", "D", "v2"))
+        self.assertEqual(new_state.action, "WAIT_FOR_EVIDENCE")
 
 
 if __name__ == "__main__":
