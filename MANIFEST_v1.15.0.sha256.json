@@ -2,11 +2,11 @@
   "manifest_id": "SUPELA-CTO-KERNEL-v1.15.0",
   "version": "1.15.0",
   "files": {
-    "pack_envelope.py": "faf1c0c0c3ce2317b5d41e0037a0830b9d86e909a2c12cfc93ed464979ce378f",
-    "README.md": "ab00377845442cdfd4b329a71fb03dd9104ac2863f0fc0f4bc08e12f02b0e287",
+    "pack_envelope.py": "40ab12b2dbd7d75c7085b466ce3eda02cc7a64deef6c44f45f7373bfc68224c9",
+    "README.md": "abb863895fe567010dbcb17df61026df02ceb1f2aded276e966278c0fa32880d",
     "run_cto_audit.py": "57d1a5ca50043f03a3a1c35a799d558b907e447477e97a59f0f4feeb9d45936b",
     "seal_manifest.py": "de6dd23cb3e4b97c8bb58ccb6fde680ae5fcbf07f768e70db8091bede0de58eb",
-    "SECURITY.md": "aece474b479a5ba73b3f86b5001655546fa431cfd853b12c12470024850f1838",
+    "SECURITY.md": "4b59ccddb92442773a128a35adb52dffafc29df7807a613d1a424795b7a989dd",
     "SPEC_CTO_05_EMERGENCE_RELATIONNELLE.md": "068108620b4156666f7e85647e5da54d195f25795ee38eabaddfcbd6f185609b",
     "SPEC_CTO_06_GOUVERNANCE_IA_ATTESTATION.md": "b46e41c6491b4cd741925cf434c8444af557153d13d1e5a0e36df8d0abfa24f0",
     "SPEC_CTO_07_CAPACITE_PERMISSION_GRANTS.md": "8a4a4f876a1e8163621f53def9e4c528bcf1067306a8b7e6bbdd54b8f0c16902",
@@ -20,7 +20,7 @@
     "SPEC_CTO_15_FP2_STARK_AND_RFC3161_TSA.md": "f0cb07a6193857f804c61d82e8e9067b0d1f490eb8150efeac814d7a48abdc0e",
     "SPEC_CTO_16_EAAS_CYCLES_ANCHORS_RESET.md": "d55417354d0171274934335bd0c88045f0aaebe284f05a7e507bd531ae4ee446",
     "SPEC_CTO_17_UNICODE_GUARD_DLQ.md": "75e9b06d2c8457c969009668ede13f01c6e9f3237a5ca7a71ed06e60386efcf8",
-    "stamp_release_rfc3161.py": "bf8ccc118a168110821c97d388480af983a1a0ff1720e39d5343e1cbb9e3f305",
+    "stamp_release_rfc3161.py": "c33ea9328ba2a931c5a625033d4c4f7ca70f3409eeb3adccede1e8aca6fac60f",
     "supela_kernel/__init__.py": "4a85934998782a0baff2a7bd8e1935476c4167515a543f19e66c37bacc262d15",
     "supela_kernel/adversarial_bus.py": "a2a360b4fcbef27ac3bd88ce48953eb7c3ce325e404ab687dac054b13aa5aecc",
     "supela_kernel/barrage_zero.py": "e97472bbf23f48ce101e32054dc053365eedce6ca8a685492e1051b4f6318865",
@@ -37,7 +37,7 @@
     "supela_kernel/relational_emergence.py": "96e9907e0f71898f50d2ab090a140679e2460e9aa076360706b52e155ca278c7",
     "supela_kernel/rfc3161_client.py": "07a4729df0ae6452fec7ae308c4cce6358c64680c0c48e0c13a1fe785e98adfa",
     "supela_kernel/section_x_exponential.py": "1587f04897ce8147603196066350d51d0c0ce43305dc2504cb09d1f9b5019ae2",
-    "supela_kernel/sgf01_swarm.py": "acecd34447035639dc1a295f6bf615af6d19a71cc0c2cc06b0e857993b48e7dc",
+    "supela_kernel/sgf01_swarm.py": "5dc3cb2928cafef58d9b5500e1d5aa2446556036f8accf0edc96093472965ebe",
     "supela_kernel/unicode_guard.py": "831f6f47c2f017cb913c633c63f56dac33b4a8a84c152377e7c37be6f73bd730",
     "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/test_cto_01_baseline.py": "3be08ddda8c30971507291bed7176b9c3b515227b26cb0bcfa81749ea8e0532f",
@@ -58,9 +58,9 @@
     "tests/test_cto_16_eaas_engine.py": "b58e5ac28bcad7a1405c5a7812bcbaf2da6a87fdae35daa807c201bed84b1dce",
     "tests/test_cto_17_unicode_guard.py": "27cd760da4c64b460efe8069fe6833cd2ecd991b9dd0a9377d879db3ac842e91",
     "tests/test_cto_18_barrage_zero.py": "153da4369fe6e024edfe1c7b73034010d67f1cdea47715b73c2169ac836686d0",
-    "verify_all_supela.py": "f7fb348f8bcfa973ccfae69a4579b3d59e51ea8b4a51e49d7415e54b97edc489",
+    "verify_all_supela.py": "dd6931367343a3130b33359737634303000c32556bffc3e4a35d871424a89614",
     "verify_cto18.py": "863a63984cdfdd38737964f25c399bff8d741199bd6a5bfef95f371e6c8cfd2d",
     "verify_sovereign_bundle.py": "6869841eb8f7a86a3dcb8c6bb7985825488021292bf2f3dedb977c676319220b"
   },
-  "bundle_sha256": "b9029333a65ec2003bc96b081715aa9092264cd3e75efa3d626e6a5c4d1aff75"
+  "bundle_sha256": "988853870fb4e3cc7ec6d364654a5179346b5fdcc6a98028d7787371a609732e"
 }
