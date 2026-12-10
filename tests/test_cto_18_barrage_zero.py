@@ -1,5 +1,8 @@
 """CTO-18: BARRAGE-0 adversarial zero-recognition lock tests.
     Contrat :         Incidence(A,X,D,t) = 0  =>  Propagation = Recalcul = Charge = 0
+    Semantique :      STOP_0 est une decision epistemique et operationnelle
+                      (scellee a Gamma, sigma, v, Pi), jamais une affirmation
+                      ontique : ZERO n'affirme pas que rien n'existe dans le reel.
 
 Chaque test tente de casser le contrat :
     Incidence(A,X,D,t) = 0  =>  Propagation = Recalcul = Charge = 0

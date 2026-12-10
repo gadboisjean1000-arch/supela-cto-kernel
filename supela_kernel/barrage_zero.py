@@ -46,6 +46,8 @@ class BarrageResult:
 
 
 # Criteres de sortie du zero, decides a froid et figes ici.
+# Lecture epistemique et operationnelle : STOP_0 est une decision prise
+# sous la politique, jamais une affirmation ontique sur le reel.
 # Unicite : la seule justification de quitter STOP_0 est une incidence
 # non nulle positivement demontree dans la portee courante. Un changement
 # d'etat n'autorise pas a recycler un zero ancien : il impose une nouvelle
