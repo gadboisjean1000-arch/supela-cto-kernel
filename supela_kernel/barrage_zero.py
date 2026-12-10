@@ -3,8 +3,12 @@
 Contrat fige :
     Incidence(A,X,D,t) = 0  =>  Propagation = Recalcul = Charge = 0
 
-BARRAGE-0 ne produit pas le zero. Il reconnait que rien ne justifie
-de quitter le zero.
+BARRAGE-0 ne produit pas le zero. Il reconnait que rien ne justifie,
+DANS LA BASE ET LA PORTEE COURANTES, de quitter le zero — et la
+politique autorise d'y rester. Lecture strictement epistemique :
+ZERO affirme qu'aucune justification admissible dans Gamma n'est
+etablie, jamais qu'aucune justification reelle n'existe. Un changement
+d'etat force une reevaluation ; l'ignorance reste UNKNOWN.
 
 Verrous :
     ZERO    != UNKNOWN
