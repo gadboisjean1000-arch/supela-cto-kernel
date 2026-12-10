@@ -43,5 +43,8 @@ jobs:
       - name: Verify SHA-256 manifests
         run: python -X utf8 -I seal_manifest.py --verify
 
+      - name: CTO-18 third-party verification (sealed manifest + replay)
+        run: python -X utf8 -I verify_cto18.py --full
+
       - name: Unified verification
         run: python -X utf8 -I verify_all_supela.py

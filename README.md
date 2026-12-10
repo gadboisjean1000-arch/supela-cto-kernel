@@ -96,3 +96,27 @@ python -s -E -m supela_kernel.rfc3161_client --loopback-demo
 python -s -E -m supela_kernel.eaas_engine --self-demo --output-dir .\tmp_eaas
 powershell -NoProfile -ExecutionPolicy Bypass -File "C:\ProgramData\Supela\supela_windows_boot\windows\supela_prod_status.ps1"
 ```
+
+## Audit tiers et dépôts siblings
+
+Vérification complète en une commande (manifeste scellé CTO-18 + rejeu des tests) :
+
+```bash
+python verify_cto18.py          # manifeste CTO-18 + rejeu CTO-18 (18 tests)
+python verify_cto18.py --full   # manifeste CTO-18 + suite complète (205 tests)
+```
+
+Cinq tests de pont sont sautés par défaut car ils dépendent de dépôts siblings non
+vendus dans ce checkout (`supela_windows_boot`, `supela_paquet` — dépôts privés du
+propriétaire). Si vous y avez accès, clonez-les côte à côte avec ce dépôt :
+
+```bash
+# depuis le dossier parent de supela-cto-kernel
+git clone <URL_PRIVEE>/supela_windows_boot.git
+git clone <URL_PRIVEE>/supela_paquet.git
+```
+
+Les tests cherchent `../supela_windows_boot` et `../supela_paquet/supela/supela.py`
+relativement à la racine du dépôt. Un auditeur tiers sans accès à ces dépôts privés
+obtient 200 tests exécutés + 5 skips annotés (chaque `self.skipTest(...)` porte sa
+raison dans `tests/`) ; `verify_cto18.py --full` reste vert.
