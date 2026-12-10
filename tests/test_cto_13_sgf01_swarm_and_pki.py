@@ -61,6 +61,19 @@ from verify_sovereign_bundle import verify_bundle_dir
 _CTO_ROOT = Path(__file__).resolve().parents[1]
 
 
+class _ScriptedClockNs:
+    """Deterministic monotonic clock for injected settle-time measurement."""
+
+    def __init__(self, ticks_ns: list[int]) -> None:
+        self._ticks_ns = list(ticks_ns)
+        self._i = 0
+
+    def __call__(self) -> int:
+        value = self._ticks_ns[min(self._i, len(self._ticks_ns) - 1)]
+        self._i += 1
+        return value
+
+
 def _make_pki_and_agents(now_ts: float):
     root_key = generate_p256_keypair()
     runtime_key = generate_p256_keypair()
@@ -556,13 +569,15 @@ class TestCTO13SGF01SwarmAndPKI(unittest.TestCase):
                     arbiter_cert=root_cert,
                     arbiter_key=root_key,
                     now_ts=now_ts,
+                    # Scripted monotonic clock: settle-time math is verified
+                    # deterministically; no wall-clock timing can flake.
+                    perf_counter_ns=_ScriptedClockNs(
+                        [1_000_000_000, 1_008_500_000]
+                    ),
                 )
                 self.assertEqual(res_s.verdict, "CONFORME")
                 self.assertEqual(res_s.consensus, "SOVEREIGN_GOLD_SEALED")
-                self.assertIsNotNone(res_s.post_worm_settle_ms)
-                # Wall-clock guard: tolerant to machine load so that a slow
-                # runner cannot fail without any logical regression.
-                self.assertLess(res_s.post_worm_settle_ms, 250.0)
+                self.assertEqual(res_s.post_worm_settle_ms, 8.5)
 
                 ok_v, summary = verify_bundle_dir(tmp, min_crl_version=1)
                 self.assertTrue(ok_v, summary)
