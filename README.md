@@ -1,4 +1,4 @@
-# Supela CTO Kernel (`v1.14.0`)
+# Supela CTO Kernel (`v1.15.0`)
 
 Noyau minimal exécutable vérifiant le système de référence transversal de Supela :
 
@@ -81,6 +81,9 @@ Noyau minimal exécutable vérifiant le système de référence transversal de S
 17. **CTO-17 (Frontière Unicode Déterministe, Squelette UTS #39, DLQ SHA-256 & Pont Opérationnel — `v1.14.0`)** :
    - **Six verrous déterministes (`SPEC_CTO_17_UNICODE_GUARD_DLQ.md`, `unicode_guard.py`)** : décodage UTF-8 strict + plafond `Mn <= 2`, rejet `Cf/Cc/Cs/Co/Cn/No`, 4 profils fermés (`TECHNICAL_ASCII`, `MULTILINGUAL_ID`, `MATH_EXPRESSION` sans `NFKC`, `FREE_TEXT_SAFE`), idempotence $C(C(x))=C(x)$, assainissement au point fixe (`sanitize_fixed_point`).
    - **DLQ chaînée SHA-256 & Ponts Noyau/Bus** : `CanonicalEntityStore` (`UNIQUE(canonical_skeleton)` + `quarantine_dlq`), `UnicodeGuardedSupelaKernel` (invariance de `kernel.state_hash()` sous attaques Unicode/homoglyphes) et `UnicodeGuardedAdversarialBus` (CTO-10).
+18. **CTO-18 (BARRAGE-0 — verrou d'incidence de reconnaissance du zéro — `v1.15.0`)** :
+   - **Contrat (`supela_kernel/barrage_zero.py`)** : `Incidence(A, X, D, t) = 0 ⇒ Propagation = Recalcul = Charge = 0` — une incidence nulle prouvée n'autorise aucune propagation, aucun recalcul, aucune charge. Trois états disjoints : `ZERO` (incidence nulle **prouvée dans la base et la portée courantes** — le politique autorise d'y rester, le zéro n'affirme jamais l'absence de toute justification réelle), `UNKNOWN` (justification non trouvée — fail-closed, jamais converti en `ZERO`), `PROVEN` (justification démontrée). Le zéro est indexé sur une portée `(attaque, cible, domaine, state_version)` : il n'est jamais intrinsèque ; tout changement d'état force une réévaluation.
+   - **18 tests (`tests/test_cto_18_barrage_zero.py`) & vérification tierce (`verify_cto18.py`)** : un auditeur sans dépendance externe vérifie les hachages scellés (`MANIFEST_CTO18.sha256.json`, `SUPELA-CTO18-BARRAGE-0-v0.4`) puis rejoue la suite ; `--full` exerce les 205 tests du noyau.
 
 ## Commandes de vérification
 

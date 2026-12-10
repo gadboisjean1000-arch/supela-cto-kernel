@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
-title: "Supela CTO Kernel (v1.14.0): Executable Governance Kernel (CTO-01..CTO-17) & Unicode Guard DLQ"
-version: "1.14.0"
+title: "Supela CTO Kernel (v1.15.0): Executable Governance Kernel (CTO-01..CTO-17) & Unicode Guard DLQ"
+version: "1.15.0"
 date-released: "2026-12-08"
 license: "Apache-2.0"
 type: software

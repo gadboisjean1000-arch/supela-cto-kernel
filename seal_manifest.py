@@ -1,4 +1,4 @@
-"""Generate or verify the SHA-256 release manifest for supela_cto_kernel v1.14.0."""
+"""Generate or verify the SHA-256 release manifest for supela_cto_kernel v1.15.0."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-MANIFEST_PATH = ROOT / "MANIFEST_v1.14.0.sha256.json"
+MANIFEST_PATH = ROOT / "MANIFEST_v1.15.0.sha256.json"
 INCLUDED_SUFFIXES = {".py", ".md"}
 
 
@@ -40,8 +40,8 @@ def _bundle_digest(files: dict[str, str]) -> str:
 def seal() -> None:
     files = _collect_files()
     manifest = {
-        "manifest_id": "SUPELA-CTO-KERNEL-v1.14.0",
-        "version": "1.14.0",
+        "manifest_id": "SUPELA-CTO-KERNEL-v1.15.0",
+        "version": "1.15.0",
         "files": files,
         "bundle_sha256": _bundle_digest(files),
     }
@@ -114,7 +114,7 @@ def verify() -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Seal or verify Supela CTO Kernel SHA-256 manifest.")
-    parser.add_argument("--verify", action="store_true", help="Verify files against MANIFEST_v1.14.0.sha256.json")
+    parser.add_argument("--verify", action="store_true", help="Verify files against MANIFEST_v1.15.0.sha256.json")
     args = parser.parse_args()
     if args.verify:
         return verify()

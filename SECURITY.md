@@ -18,7 +18,8 @@ Un mainteneur unique accuse réception sous **7 jours**. Il n'y a pas de délai 
 
 | Version | Correctifs de sécurité |
 | --- | --- |
-| 1.14.0 (`main`) | envisagés |
+| 1.15.0 (`main`) | envisagés |
+| 1.14.0 | non prises en charge |
 | versions antérieures | non prises en charge |
 
 La CI exerce CPython 3.10, 3.11, 3.12, 3.13, 3.14 et 3.15 sur Windows, bibliothèque standard uniquement. Ce n'est pas une matrice de certification.
