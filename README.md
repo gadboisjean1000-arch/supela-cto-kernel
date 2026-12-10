@@ -120,3 +120,15 @@ Les tests cherchent `../supela_windows_boot` et `../supela_paquet/supela/supela.
 relativement à la racine du dépôt. Un auditeur tiers sans accès à ces dépôts privés
 obtient 200 tests exécutés + 5 skips annotés (chaque `self.skipTest(...)` porte sa
 raison dans `tests/`) ; `verify_cto18.py --full` reste vert.
+
+## Signature des tags
+
+Les tags de version sont signés GPG. Empreinte de la clé de signature :
+
+```
+3864 1AF4 280A A1CA 2E0C  1A49 1B3C 85CA BF94 A84A
+Wheeppp <256003290+gadboisjean1000-arch@users.noreply.github.com>
+```
+
+Vérification par un tiers : `git verify-tag v0.2`, puis comparer l'empreinte
+ci-dessus à une source indépendante (keyserver ou canal séparé).
