@@ -1,0 +1,27 @@
+name: RIR identity adversarial (candidate)
+
+on:
+  pull_request:
+  push:
+    branches: [test/rir-identity-ci]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  identity-boundary:
+    runs-on: windows-latest
+    steps:
+      - name: Preserve LF
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: RIR security characterization (expected failures are gaps)
+        shell: pwsh
+        run: python -m unittest -v tests/test_rir_identity_ci.py
