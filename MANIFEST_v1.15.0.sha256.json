@@ -24,6 +24,15 @@
     "docs/SUP-RIR-ISO-01-TRACE-20261211.md": "228cf93936c32d88d1f2f0598fea5984ebf315b1fc68bf2657564c2ba54fda77",
     "docs/SUP-RIR-ISO-01.md": "6f5b8504ef9e7b739716cf45429f65f640f2fda6b58bb17faf591a57ed1ee530",
     "docs/conformite/MATRICE_VAGUE2.md": "aa34f30618ec9feaa97dfe16cef79996ef4bbd18205d9f96c34c5a575785fed1",
+    "docs/smsi/01_contexte_perimetre.md": "b2bcbb651251b2b100c428244eb179327dca2df6e01ef8d4fad8aed49ee41712",
+    "docs/smsi/02_politique_securite.md": "650c5adb89f548ab95028f5d74f99a4e7b7a2ca58829c5d7f664f7f1c92b1d0a",
+    "docs/smsi/03_appreciation_risques.md": "024528514a3126c20a053f745280520caaca13c1ad6a9dab49fe7b0b95ae500e",
+    "docs/smsi/04_traitement_risques.md": "1b058ce1176f44c2267bb62904f0feca49f02a77d51408e3004a2bd3cba08030",
+    "docs/smsi/05_declaration_applicabilite.md": "b26ec7df659ea868924ae73247ae358fb9ef824e9208222dd0eeb8aaff008191",
+    "docs/smsi/06_objectifs_mesure.md": "63764b1522127504e289fce6e42b9acfbc6083db26d4e19c48318d6e09d75d98",
+    "docs/smsi/07_audit_interne_revue_direction.md": "b26fc526a0c434e480dc2924a7710f8ad563d9d47da4fd3a5f7db7c6194ee825",
+    "docs/smsi/08_amelioration_nonconformites.md": "4df23cf0de69a469c9a7122ca3d2e8e35a7099e779ad15ae40c0c28dd2c3c2fd",
+    "docs/smsi/README.md": "666938dda7d9e3a33feba3392c7774ee233f94afb7065d46fe675b93a040a3d2",
     "pack_envelope.py": "40ab12b2dbd7d75c7085b466ce3eda02cc7a64deef6c44f45f7373bfc68224c9",
     "quarantine/ecdsa_p256_stdlib.py": "f0e2e2d4d6c40415333b3156637bd9831a7f38b5ca9403e21805dc0f710236f9",
     "run_cto_audit.py": "57d1a5ca50043f03a3a1c35a799d558b907e447477e97a59f0f4feeb9d45936b",
@@ -71,5 +80,5 @@
     "verify_cto18.py": "863a63984cdfdd38737964f25c399bff8d741199bd6a5bfef95f371e6c8cfd2d",
     "verify_sovereign_bundle.py": "6869841eb8f7a86a3dcb8c6bb7985825488021292bf2f3dedb977c676319220b"
   },
-  "bundle_sha256": "a5e3cdbe32984de8cdb004ac8eb1902cec16761bdec29e56acefdb9764bef7ec"
+  "bundle_sha256": "7034a962499f0709e9afcd61dc353c2d85cf364a32bc2bb2798f4066596a8100"
 }
