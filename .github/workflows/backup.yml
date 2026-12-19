@@ -1,0 +1,51 @@
+name: Backup
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly bundle of the git refs. Monday 05:23 UTC.
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    name: Git bundle and restore test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Checkout all history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Fetch branches and tags
+        run: git fetch --prune origin "+refs/heads/*:refs/remotes/origin/*" "+refs/tags/*:refs/tags/*"
+
+      - name: Create bundle and SHA-256
+        run: |
+          git bundle create supela-cto-kernel.bundle --all
+          sha256sum supela-cto-kernel.bundle > supela-cto-kernel.bundle.sha256
+
+      - name: Restore test
+        run: |
+          sha256sum -c supela-cto-kernel.bundle.sha256
+          git bundle verify supela-cto-kernel.bundle
+          rm -rf restore-from-bundle
+          git clone supela-cto-kernel.bundle restore-from-bundle
+          test "$(git -C restore-from-bundle rev-parse HEAD)" = "$(git rev-parse HEAD)"
+
+      - name: Upload bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: supela-cto-kernel-git-bundle
+          path: |
+            supela-cto-kernel.bundle
+            supela-cto-kernel.bundle.sha256
+          retention-days: 90
