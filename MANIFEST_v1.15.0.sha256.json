@@ -22,7 +22,10 @@
     "docs/SUPELA_REPERE_NI_PLUS_NI_MOINS_2026-12-12.md": "4a551d75c4eafdaa8a758dc3f6cb9f56ab1c5a8d7ae5a18b816c22a3ed17bbdf",
     "KEY_MANAGEMENT.md": "f0291cdf340f30a638ba155b56927f22ff3e1c45f2f8fb820a6321b26b579461",
     "pack_envelope.py": "40ab12b2dbd7d75c7085b466ce3eda02cc7a64deef6c44f45f7373bfc68224c9",
+    "PACTE_ORIGINE_TRANSMISSION.md": "5dc25b485af3bdb24cf4d4ceb619d590e44694f72b09494622da3912f0447c97",
+    "PROVENANCE_CODE.md": "ef8a2798b5c21b75ec0f3cbc23899a1c5ddf89b8a98e54598ec185b689ce7c0b",
     "quarantine/ecdsa_p256_stdlib.py": "f0e2e2d4d6c40415333b3156637bd9831a7f38b5ca9403e21805dc0f710236f9",
+    "RATIFICATION_DECLARATION_2026-12-12.md": "b35dc429f9bc51933f8920c4f19d8732d2fd2afc49b4e964b8a639443aaa0107",
     "README.md": "abb863895fe567010dbcb17df61026df02ceb1f2aded276e966278c0fa32880d",
     "run_cto_audit.py": "57d1a5ca50043f03a3a1c35a799d558b907e447477e97a59f0f4feeb9d45936b",
     "seal_manifest.py": "de6dd23cb3e4b97c8bb58ccb6fde680ae5fcbf07f768e70db8091bede0de58eb",
@@ -54,6 +57,7 @@
     "supela_kernel/kernel_v2_hardened.py": "de2a08fe0ed215b47e30ae3ca989ffb90ee99c1a9ad21d10d1c07e90bf8a3097",
     "supela_kernel/models.py": "6e5c9532eb1e15f09f8479c366628378bf334eb89af7cc3317c3b4251ab93e8f",
     "supela_kernel/network_redistribution_candidate.py": "adb7249b6c357de823af0a71fa5812d1504607e261eaad587eef4d42851a3ff4",
+    "supela_kernel/origin_provenance.py": "fb31aae64f04a6be8d716a37bed46966ae4542d6be1df3b5addf7aa57d1bc9f8",
     "supela_kernel/persistence.py": "465c828a02f1bc80389775313dc01e5cb9f96f9f01715128476fd39f3e350983",
     "supela_kernel/relational_emergence.py": "96e9907e0f71898f50d2ab090a140679e2460e9aa076360706b52e155ca278c7",
     "supela_kernel/resource_router_candidate.py": "b8fc821b924d73c504655c8f3d38472f20c4f1813c810bacb7b7ca963ce94123",
@@ -82,11 +86,12 @@
     "tests/test_cto_18_barrage_zero.py": "153da4369fe6e024edfe1c7b73034010d67f1cdea47715b73c2169ac836686d0",
     "tests/test_ecdsa_rfc6979_and_committed.py": "a1c7f42db71df8f8c920f4ca3ee211cb9657278889d49bd984817c8bfb20e23d",
     "tests/test_network_redistribution_candidate.py": "aba910381e16ddf49acb2611986f045d09b6fff7e518c14beced932606ca27d1",
+    "tests/test_origin_provenance.py": "96f02e462b27ea51b3d3db491c8f4d43ccbe3b9888346c1d5cd66f4ad414514f",
     "tests/test_resource_router_candidate.py": "e124e2f9adefa5450c53d54be51af85b0cd4fe9e5d2f808a87b92a807ea84cc2",
     "tests/test_rir_identity_ci.py": "2463f4986a75768a8537c1caaef5b04a1f44868d1ed78eb338a6ff80f4e4bb5c",
     "verify_all_supela.py": "dd6931367343a3130b33359737634303000c32556bffc3e4a35d871424a89614",
     "verify_cto18.py": "863a63984cdfdd38737964f25c399bff8d741199bd6a5bfef95f371e6c8cfd2d",
     "verify_sovereign_bundle.py": "6869841eb8f7a86a3dcb8c6bb7985825488021292bf2f3dedb977c676319220b"
   },
-  "bundle_sha256": "d0cbeb153363593a7c8a5c39bc9db2332b14285001aa9c9b7bae9f5f7f1dad27"
+  "bundle_sha256": "edb61d4b2afe3eaed96fd4154908cfc8937e64ebd8e30397860cc7964feeb4bb"
 }
