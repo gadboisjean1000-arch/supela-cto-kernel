@@ -4,6 +4,7 @@
   "files": {
     "BACKUP.md": "227d7c61a0a6d25afc87e82dcaf66f2e5e1905cb2acbfc2a9c4bc399c646831c",
     "docs/conformite/MATRICE_VAGUE2.md": "aa34f30618ec9feaa97dfe16cef79996ef4bbd18205d9f96c34c5a575785fed1",
+    "docs/FOUNDRY_GOTHAM_PATTERNS_CANDIDATE.md": "674cde9a3260c4ace45b6c4318947d8c38f5e406ad7668384dc0a0ea1a71382d",
     "docs/REDISTRIBUTION_MOINS_UN_CANDIDATE.md": "a492996b879c7326fed859eafa9613c5c4182886ff9b75f65b8e569f464b48e3",
     "docs/smsi/01_contexte_perimetre.md": "b2bcbb651251b2b100c428244eb179327dca2df6e01ef8d4fad8aed49ee41712",
     "docs/smsi/02_politique_securite.md": "650c5adb89f548ab95028f5d74f99a4e7b7a2ca58829c5d7f664f7f1c92b1d0a",
@@ -52,6 +53,7 @@
     "supela_kernel/effect_chain_guard.py": "a0b34bdbbaab099559011343f97f85e600ce85683e914d777f201dd7bb7f0da0",
     "supela_kernel/epistemic_bridge.py": "fcf3337bfd17a4088335df56429df25c5fe1eab130b619d507abf2ec54e5bc16",
     "supela_kernel/execution_boundary.py": "13326cc6f12c5dd0b16c8150cd1ab9d2c77c32a9a13b825f64d3a93c480c308f",
+    "supela_kernel/federated_ontology_candidate.py": "3521fb34fb4691339392820dc284014fa981915b4d291ee8b8a4a0c26021913a",
     "supela_kernel/information_gain.py": "e311845f70248cd7ad3214b81d2f8f004297db9997443668329e8c13f5a86241",
     "supela_kernel/kernel_v1_naive.py": "291f5c96d712b5c89b115eb3aaf0691552d1e760c3d736d8795f0718e3d31359",
     "supela_kernel/kernel_v2_hardened.py": "de2a08fe0ed215b47e30ae3ca989ffb90ee99c1a9ad21d10d1c07e90bf8a3097",
@@ -85,6 +87,7 @@
     "tests/test_cto_17_unicode_guard.py": "27cd760da4c64b460efe8069fe6833cd2ecd991b9dd0a9377d879db3ac842e91",
     "tests/test_cto_18_barrage_zero.py": "153da4369fe6e024edfe1c7b73034010d67f1cdea47715b73c2169ac836686d0",
     "tests/test_ecdsa_rfc6979_and_committed.py": "a1c7f42db71df8f8c920f4ca3ee211cb9657278889d49bd984817c8bfb20e23d",
+    "tests/test_federated_ontology_candidate.py": "8d7bf2dba73fbdfa051eb3ec125235e86d1b8ff733a8f7e611d324386114e307",
     "tests/test_network_redistribution_candidate.py": "aba910381e16ddf49acb2611986f045d09b6fff7e518c14beced932606ca27d1",
     "tests/test_origin_provenance.py": "96f02e462b27ea51b3d3db491c8f4d43ccbe3b9888346c1d5cd66f4ad414514f",
     "tests/test_resource_router_candidate.py": "e124e2f9adefa5450c53d54be51af85b0cd4fe9e5d2f808a87b92a807ea84cc2",
@@ -93,5 +96,5 @@
     "verify_cto18.py": "863a63984cdfdd38737964f25c399bff8d741199bd6a5bfef95f371e6c8cfd2d",
     "verify_sovereign_bundle.py": "6869841eb8f7a86a3dcb8c6bb7985825488021292bf2f3dedb977c676319220b"
   },
-  "bundle_sha256": "edb61d4b2afe3eaed96fd4154908cfc8937e64ebd8e30397860cc7964feeb4bb"
+  "bundle_sha256": "2f778ba31b8b22af14892a90062a786ae0a6278a9db21a8cd03a6804a564f19d"
 }
