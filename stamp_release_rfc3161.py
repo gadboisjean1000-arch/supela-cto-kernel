@@ -1,4 +1,4 @@
-"""Horodatage RFC 3161 CTO-07 pour le manifeste v1.14.0 et l'enveloppe de preuves Supela."""
+"""Horodatage RFC 3161 CTO-07 pour le manifeste v1.15.0 et l'enveloppe de preuves Supela."""
 
 from __future__ import annotations
 
@@ -89,9 +89,9 @@ def _grant_and_timestamp(tsa_url: str, target_sha256: str) -> dict[str, object]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Horodate le manifeste et l'enveloppe Supela via RFC 3161 (CTO-07).")
-    parser.add_argument("--manifest", default=str(CTO_ROOT / "MANIFEST_v1.14.0.sha256.json"))
-    parser.add_argument("--envelope", default=str(CTO_ROOT / "supela_proof_envelope_v1.14.0.json"))
-    parser.add_argument("--output", default=str(CTO_ROOT / "RFC3161_PROOF_v1.14.0.json"))
+    parser.add_argument("--manifest", default=str(CTO_ROOT / "MANIFEST_v1.15.0.sha256.json"))
+    parser.add_argument("--envelope", default=str(CTO_ROOT / "supela_proof_envelope_v1.15.0.json"))
+    parser.add_argument("--output", default=str(CTO_ROOT / "RFC3161_PROOF_v1.15.0.json"))
     parser.add_argument("--external-tsa", default=None, help="URL TSA externe optionnelle (ex: https://freetsa.org/tsr)")
     args = parser.parse_args(argv)
 
@@ -118,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
 
     proof_doc = {
         "schema": "supela-rfc3161-proof/v1",
-        "version": "1.14.0",
+        "version": "1.15.0",
         "mode": mode,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "targets": {

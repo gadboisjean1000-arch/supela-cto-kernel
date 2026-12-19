@@ -1088,8 +1088,10 @@ class SGF01SwarmCoordinator:
         now_ts: float | None = None,
         external_witness_id: str | None = None,
         external_witness_key: P256KeyPair | None = None,
+        perf_counter_ns: Callable[[], int] | None = None,
     ) -> SGF01SwarmResult:
         """Promote a 4/4 Swarm attestation to a sovereign Gold Seal (non-IA arbiter + active Pi0=False)."""
+        clock_ns = perf_counter_ns if perf_counter_ns is not None else time.perf_counter_ns
         eval_ts = now_ts if now_ts is not None else time.time()
         if not attestation_path.exists():
             raise ValueError("ATTESTATION_FILE_MISSING")
@@ -1187,7 +1189,7 @@ class SGF01SwarmCoordinator:
             timestamp_utc=seal_ts_iso,
             act_id_prefix="SGA",
         )
-        t_post_worm_start = time.perf_counter_ns()
+        t_post_worm_start = clock_ns()
 
         # Compute inclusion proof over current WORM registry
         worm_report = verify_worm_registry(registry_path, expected_min_acts=1, verify_signatures=True)
@@ -1245,7 +1247,7 @@ class SGF01SwarmCoordinator:
         gold_sig_path.write_text(gold_sig_b64 + "\n", encoding="utf-8")
         pub_pem_path.write_text(arbiter_key.public_key_pem(), encoding="utf-8")
 
-        post_worm_settle_ms = (time.perf_counter_ns() - t_post_worm_start) / 1_000_000.0
+        post_worm_settle_ms = (clock_ns() - t_post_worm_start) / 1_000_000.0
         return SGF01SwarmResult(
             verdict="CONFORME",
             consensus="SOVEREIGN_GOLD_SEALED",
@@ -1263,7 +1265,7 @@ class SGF01SwarmCoordinator:
 def run_self_demo(output_dir: Path) -> SGF01SwarmResult:
     """Execute a complete local end-to-end SGF-01 4/4 Swarm + PKI + WORM + Gold Seal cycle."""
     cto_root = Path(__file__).resolve().parents[1]
-    manifest_path = cto_root / "MANIFEST_v1.14.0.sha256.json"
+    manifest_path = cto_root / "MANIFEST_v1.15.0.sha256.json"
     registry_path = output_dir / "registry" / "supela-registry.jsonl"
     attestation_path = output_dir / "supela-multiai-attestation.json"
 

@@ -1,4 +1,4 @@
-# Supela CTO Kernel (`v1.14.0`)
+# Supela CTO Kernel (`v1.15.0`)
 
 Noyau minimal exécutable vérifiant le système de référence transversal de Supela :
 
@@ -81,6 +81,9 @@ Noyau minimal exécutable vérifiant le système de référence transversal de S
 17. **CTO-17 (Frontière Unicode Déterministe, Squelette UTS #39, DLQ SHA-256 & Pont Opérationnel — `v1.14.0`)** :
    - **Six verrous déterministes (`SPEC_CTO_17_UNICODE_GUARD_DLQ.md`, `unicode_guard.py`)** : décodage UTF-8 strict + plafond `Mn <= 2`, rejet `Cf/Cc/Cs/Co/Cn/No`, 4 profils fermés (`TECHNICAL_ASCII`, `MULTILINGUAL_ID`, `MATH_EXPRESSION` sans `NFKC`, `FREE_TEXT_SAFE`), idempotence $C(C(x))=C(x)$, assainissement au point fixe (`sanitize_fixed_point`).
    - **DLQ chaînée SHA-256 & Ponts Noyau/Bus** : `CanonicalEntityStore` (`UNIQUE(canonical_skeleton)` + `quarantine_dlq`), `UnicodeGuardedSupelaKernel` (invariance de `kernel.state_hash()` sous attaques Unicode/homoglyphes) et `UnicodeGuardedAdversarialBus` (CTO-10).
+18. **CTO-18 (BARRAGE-0 — verrou d'incidence de reconnaissance du zéro — `v1.15.0`)** :
+   - **Contrat (`supela_kernel/barrage_zero.py`)** : `Incidence(A, X, D, t) = 0 ⇒ Propagation = Recalcul = Charge = 0` — une incidence nulle prouvée n'autorise aucune propagation, aucun recalcul, aucune charge. Trois états disjoints : `ZERO` (incidence nulle **prouvée dans la base et la portée courantes** — le politique autorise d'y rester, le zéro n'affirme jamais l'absence de toute justification réelle), `UNKNOWN` (justification non trouvée — fail-closed, jamais converti en `ZERO`), `PROVEN` (justification démontrée). Le zéro est indexé sur une portée `(attaque, cible, domaine, state_version)` : il n'est jamais intrinsèque ; tout changement d'état force une réévaluation.
+   - **18 tests (`tests/test_cto_18_barrage_zero.py`) & vérification tierce (`verify_cto18.py`)** : un auditeur sans dépendance externe vérifie les hachages scellés (`MANIFEST_CTO18.sha256.json`, `SUPELA-CTO18-BARRAGE-0-v0.4`) puis rejoue la suite ; `--full` exerce les 205 tests du noyau.
 
 ## Commandes de vérification
 
@@ -96,3 +99,46 @@ python -s -E -m supela_kernel.rfc3161_client --loopback-demo
 python -s -E -m supela_kernel.eaas_engine --self-demo --output-dir .\tmp_eaas
 powershell -NoProfile -ExecutionPolicy Bypass -File "C:\ProgramData\Supela\supela_windows_boot\windows\supela_prod_status.ps1"
 ```
+
+## Audit tiers et dépôts siblings
+
+Vérification complète en une commande (manifeste scellé CTO-18 + rejeu des tests) :
+
+```bash
+python verify_cto18.py          # manifeste CTO-18 + rejeu CTO-18 (18 tests)
+python verify_cto18.py --full   # manifeste CTO-18 + suite complète (205 tests)
+```
+
+Cinq tests de pont sont sautés par défaut car ils dépendent de dépôts siblings non
+vendus dans ce checkout (`supela_windows_boot`, `supela_paquet` — dépôts privés du
+propriétaire). Si vous y avez accès, clonez-les côte à côte avec ce dépôt :
+
+```bash
+# depuis le dossier parent de supela-cto-kernel
+git clone <URL_PRIVEE>/supela_windows_boot.git
+git clone <URL_PRIVEE>/supela_paquet.git
+```
+
+Les tests cherchent `../supela_windows_boot` et `../supela_paquet/supela/supela.py`
+relativement à la racine du dépôt. Un auditeur tiers sans accès à ces dépôts privés
+obtient 200 tests exécutés + 5 skips annotés (chaque `self.skipTest(...)` porte sa
+raison dans `tests/`) ; `verify_cto18.py --full` reste vert.
+
+## Signature des tags
+
+Les tags de version sont signés GPG. Empreinte de la clé de signature :
+
+```
+3864 1AF4 280A A1CA 2E0C  1A49 1B3C 85CA BF94 A84A
+Wheeppp <256003290+gadboisjean1000-arch@users.noreply.github.com>
+```
+
+Vérification par un tiers : `git verify-tag v0.2`, puis comparer l'empreinte
+ci-dessus à une source indépendante (keyserver ou canal séparé).
+
+Ancres indépendantes de la clé de signature :
+
+- `https://keys.openpgp.org` — recherche par adresse :
+  `gadboisjean1000@gmail.com` (UID vérifié par courriel)
+- `https://github.com/gadboisjean1000-arch.gpg` — clés GPG publiées
+  par GitHub, liées au compte vérifié

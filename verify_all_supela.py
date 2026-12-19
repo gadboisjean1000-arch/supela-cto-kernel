@@ -1,4 +1,4 @@
-"""Unified verification runner across supela_cto_kernel (v1.14.0), supela_paquet, supela_windows_boot, and supela_unicode_guard."""
+"""Unified verification runner across supela_cto_kernel (v1.15.0), supela_paquet, supela_windows_boot, and supela_unicode_guard."""
 
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ def _run_step(label: str, cmd: list[str], cwd: Path) -> subprocess.CompletedProc
 
 
 def main() -> int:
-    _run_step("1. CTO Kernel Manifest Verification (v1.14.0)", [sys.executable, "-I", "seal_manifest.py", "--verify"], CTO_ROOT)
+    _run_step("1. CTO Kernel Manifest Verification (v1.15.0)", [sys.executable, "-I", "seal_manifest.py", "--verify"], CTO_ROOT)
     _run_step("2. CTO Kernel Audit (CTO-01..CTO-17)", [sys.executable, "-I", "run_cto_audit.py"], CTO_ROOT)
     # Sibling repositories are not vendored in this checkout. When they are present, the checks are unchanged.
     if PAQUET_DIR.is_dir():
@@ -92,7 +92,7 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_path = Path(tmpdir)
             boot_proc = _run_step(
-                "7. Supela Windows Boot + CTO Kernel v1.14.0 Live Verification",
+                "7. Supela Windows Boot + CTO Kernel v1.15.0 Live Verification",
                 [
                     sys.executable,
                     "-I",
@@ -111,7 +111,7 @@ def main() -> int:
         gov = boot_json.get("kernel_governance", {})
         if (
             boot_json.get("status") != "PASS"
-            or gov.get("kernel_version") != "1.14.0"
+            or gov.get("kernel_version") != "1.15.0"
             or not gov.get("unicode_guard_ok")
             or not gov.get("ok")
             or not gov.get("manifest_ok")
@@ -125,7 +125,7 @@ def main() -> int:
         print(f"SKIP: sibling checkout not present ({BOOT_DIR}).")
         print("\n=== 6. Supela Windows Boot Unit Tests ===")
         print(f"SKIP: sibling checkout not present ({BOOT_DIR}).")
-        print("\n=== 7. Supela Windows Boot + CTO Kernel v1.14.0 Live Verification ===")
+        print("\n=== 7. Supela Windows Boot + CTO Kernel v1.15.0 Live Verification ===")
         print(f"SKIP: sibling checkout not present ({BOOT_DIR}).")
 
     with tempfile.TemporaryDirectory() as swarm_tmp:
@@ -226,7 +226,7 @@ def main() -> int:
     if not unicode_guard_dir.is_dir():
         absent_siblings.append(unicode_guard_dir)
     if absent_siblings:
-        print("\nKERNEL CHECKS PASSED (CTO-01..CTO-17 v1.14.0).")
+        print("\nKERNEL CHECKS PASSED (CTO-01..CTO-17 v1.15.0).")
         print("SIBLING CHECKS NOT RUN (checkout absent):")
         for item in absent_siblings:
             print(f"  - {item}")
