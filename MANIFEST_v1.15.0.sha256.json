@@ -4,6 +4,7 @@
   "files": {
     "BACKUP.md": "227d7c61a0a6d25afc87e82dcaf66f2e5e1905cb2acbfc2a9c4bc399c646831c",
     "docs/conformite/MATRICE_VAGUE2.md": "aa34f30618ec9feaa97dfe16cef79996ef4bbd18205d9f96c34c5a575785fed1",
+    "docs/REDISTRIBUTION_MOINS_UN_CANDIDATE.md": "a492996b879c7326fed859eafa9613c5c4182886ff9b75f65b8e569f464b48e3",
     "docs/smsi/01_contexte_perimetre.md": "b2bcbb651251b2b100c428244eb179327dca2df6e01ef8d4fad8aed49ee41712",
     "docs/smsi/02_politique_securite.md": "650c5adb89f548ab95028f5d74f99a4e7b7a2ca58829c5d7f664f7f1c92b1d0a",
     "docs/smsi/03_appreciation_risques.md": "024528514a3126c20a053f745280520caaca13c1ad6a9dab49fe7b0b95ae500e",
@@ -17,6 +18,8 @@
     "docs/SUP-RIR-ISO-01-RATIFICATION-INDEPENDANTE.md": "dc393a35a6651e1c5671293d97ec7bd074087b70b788a877203b7addbf64d073",
     "docs/SUP-RIR-ISO-01-TRACE-20261211.md": "228cf93936c32d88d1f2f0598fea5984ebf315b1fc68bf2657564c2ba54fda77",
     "docs/SUP-RIR-ISO-01.md": "6f5b8504ef9e7b739716cf45429f65f640f2fda6b58bb17faf591a57ed1ee530",
+    "docs/SUPELA_INTEROPERABILITE_SANS_COMPROMIS.md": "31dad12bf773ad0daea645567dda3cea28b2d210725143224b71b331d6079bb4",
+    "docs/SUPELA_REPERE_NI_PLUS_NI_MOINS_2026-12-12.md": "4a551d75c4eafdaa8a758dc3f6cb9f56ab1c5a8d7ae5a18b816c22a3ed17bbdf",
     "KEY_MANAGEMENT.md": "f0291cdf340f30a638ba155b56927f22ff3e1c45f2f8fb820a6321b26b579461",
     "pack_envelope.py": "40ab12b2dbd7d75c7085b466ce3eda02cc7a64deef6c44f45f7373bfc68224c9",
     "quarantine/ecdsa_p256_stdlib.py": "f0e2e2d4d6c40415333b3156637bd9831a7f38b5ca9403e21805dc0f710236f9",
@@ -50,8 +53,10 @@
     "supela_kernel/kernel_v1_naive.py": "291f5c96d712b5c89b115eb3aaf0691552d1e760c3d736d8795f0718e3d31359",
     "supela_kernel/kernel_v2_hardened.py": "de2a08fe0ed215b47e30ae3ca989ffb90ee99c1a9ad21d10d1c07e90bf8a3097",
     "supela_kernel/models.py": "6e5c9532eb1e15f09f8479c366628378bf334eb89af7cc3317c3b4251ab93e8f",
+    "supela_kernel/network_redistribution_candidate.py": "adb7249b6c357de823af0a71fa5812d1504607e261eaad587eef4d42851a3ff4",
     "supela_kernel/persistence.py": "465c828a02f1bc80389775313dc01e5cb9f96f9f01715128476fd39f3e350983",
     "supela_kernel/relational_emergence.py": "96e9907e0f71898f50d2ab090a140679e2460e9aa076360706b52e155ca278c7",
+    "supela_kernel/resource_router_candidate.py": "b8fc821b924d73c504655c8f3d38472f20c4f1813c810bacb7b7ca963ce94123",
     "supela_kernel/rfc3161_client.py": "07a4729df0ae6452fec7ae308c4cce6358c64680c0c48e0c13a1fe785e98adfa",
     "supela_kernel/section_x_exponential.py": "1587f04897ce8147603196066350d51d0c0ce43305dc2504cb09d1f9b5019ae2",
     "supela_kernel/sgf01_swarm.py": "5dc3cb2928cafef58d9b5500e1d5aa2446556036f8accf0edc96093472965ebe",
@@ -76,10 +81,12 @@
     "tests/test_cto_17_unicode_guard.py": "27cd760da4c64b460efe8069fe6833cd2ecd991b9dd0a9377d879db3ac842e91",
     "tests/test_cto_18_barrage_zero.py": "153da4369fe6e024edfe1c7b73034010d67f1cdea47715b73c2169ac836686d0",
     "tests/test_ecdsa_rfc6979_and_committed.py": "a1c7f42db71df8f8c920f4ca3ee211cb9657278889d49bd984817c8bfb20e23d",
+    "tests/test_network_redistribution_candidate.py": "aba910381e16ddf49acb2611986f045d09b6fff7e518c14beced932606ca27d1",
+    "tests/test_resource_router_candidate.py": "e124e2f9adefa5450c53d54be51af85b0cd4fe9e5d2f808a87b92a807ea84cc2",
     "tests/test_rir_identity_ci.py": "2463f4986a75768a8537c1caaef5b04a1f44868d1ed78eb338a6ff80f4e4bb5c",
     "verify_all_supela.py": "dd6931367343a3130b33359737634303000c32556bffc3e4a35d871424a89614",
     "verify_cto18.py": "863a63984cdfdd38737964f25c399bff8d741199bd6a5bfef95f371e6c8cfd2d",
     "verify_sovereign_bundle.py": "6869841eb8f7a86a3dcb8c6bb7985825488021292bf2f3dedb977c676319220b"
   },
-  "bundle_sha256": "5c2781e47d36a6b8defe6051b3209aa2d67dd084ec33674f5c912c589be896a3"
+  "bundle_sha256": "d0cbeb153363593a7c8a5c39bc9db2332b14285001aa9c9b7bae9f5f7f1dad27"
 }
